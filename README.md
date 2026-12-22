@@ -16,4 +16,4 @@ Abre `index.html` en un navegador. El sitio usa HTML, CSS y JavaScript sin depen
 
 En cada artículo del catálogo, el atributo `data-universos="Halo|Minecraft"` permite limitar sus temas. Sin ese atributo se puede consultar cualquier personalización.
 
-El reproductor de YouTube se carga al pulsar el botón de música desde HTTP o HTTPS. Si abres el HTML como archivo local, usa el enlace a YouTube.
+El botón de música reproduce y pausa `assets/test_music.mp3` con el reproductor nativo del navegador. La pista está en bucle y se solicita al pulsar el botón.

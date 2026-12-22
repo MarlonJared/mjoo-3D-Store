@@ -88,6 +88,7 @@ function renderCatalog(){
   $('#activeTheme [data-order]').dataset.order='Diseño de '+selectedTheme;
   themes.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent.trim()===selectedTheme)));
   filters.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent.trim()===selectedGroup)));
+  all('.quick a').forEach(a=>a.classList.toggle('selected',a.dataset.group===selectedGroup));
   $('#noResults').hidden=!!total;
 }
 function setTheme(theme){
@@ -124,37 +125,33 @@ filters.forEach((button,index)=>{
   const link=document.createElement('a');
   link.href='#catalogo';
   link.dataset.effect=button.dataset.effect;
+  link.dataset.group=button.dataset.group=button.textContent.trim();
   link.innerHTML=button.innerHTML;
   link.onclick=()=>{button.click();};
   $('.quick .wrap').append(link);
 });
 renderCatalog();
 
-const music=$('#music'),player=$('#player');
-function togglePlayer(open){
-  music.setAttribute('aria-expanded',String(open));
-  music.setAttribute('aria-label',open?'Detener música':'Música');
-  player.hidden=!open;
-  $('#video').replaceChildren();
-  if(!open)return;
-  if(location.protocol==='file:'){
-    $('#video').textContent='Para escuchar Beauty desde este archivo, abre YouTube con el enlace de arriba.';
-    return;
-  }
-  const frame=document.createElement('iframe');
-  frame.title='Música en YouTube';
-  frame.allow='autoplay; encrypted-media; picture-in-picture';
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.src='https://www.youtube-nocookie.com/embed/HoZ1oWvi2Bo?autoplay=1&playsinline=1&loop=1&playlist=HoZ1oWvi2Bo';
-  $('#video').append(frame);
+const music=$('#music'), soundtrack=$('#soundtrack');
+soundtrack.volume = .3;
+function updateMusic(){
+  const playing=!soundtrack.paused;
+  music.setAttribute('aria-pressed',String(playing));
+  music.title=playing?'Pausar música':'Reproducir música';
 }
-music.onclick=()=>togglePlayer(player.hidden);
-$('#stopMusic').onclick=()=>{togglePlayer(false);music.focus()};
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && !player.hidden && !dialog.open)togglePlayer(false);
-});
+soundtrack.onplaying=updateMusic;
+soundtrack.onpause=updateMusic;
+music.onclick=async()=>{
+  $('#audioError').hidden=true;
+  if(!soundtrack.paused){soundtrack.pause();return}
+  try{await soundtrack.play()}
+  catch(error){
+    if(error.name!=='AbortError') $('#audioError').hidden=false;
+    updateMusic();
+  }
+};
 
-const outline = '<svg class="outline" aria-hidden="true"><rect x="1" y="1" pathLength="100"/></svg>';
+const outline = '<span class="outline" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
 all('[data-effect],.contact,.primary,.secondary,.themes button,#split').forEach(el=>{
   el.insertAdjacentHTML('beforeend',outline);
   el.addEventListener('click',()=>{

@@ -53,7 +53,7 @@ em{font-style:normal;color:var(--blue)}
 #emblema{display:block;position:absolute;top:44%;width:100%;height:84%;transform:translateY(-50%);cursor:grab;touch-action:pan-y;filter:drop-shadow(5px 18px 14px #2438541a)}
 #emblema:active{cursor:grabbing}
 .tools{position:absolute;bottom:5%;gap:6px;padding:5px 6px 5px 18px;border:1px solid white;border-radius:36px;background:#ffffffcf;box-shadow:var(--shadow);white-space:nowrap;font-size:13px}
-.tools span{padding-right:10px;color:var(--muted)}
+.tools > span{padding-right:10px;color:var(--muted)}
 #motion,#split{border-radius:30px;height:38px;background:var(--pale);font-weight:550;color:#244ea9}
 #motion{width:38px}
 #split{padding:0 16px}
@@ -184,7 +184,7 @@ form .primary{margin-top:14px;width:100%}
   .orbits{width:73%}
   #emblema{height:82%;width:100%}
   .tools{bottom:3%;padding:4px 5px 4px 12px;font-size:12px}
-  .tools span{padding-right:3px}
+  .tools > span{padding-right:3px}
   #split{padding:0 12px}
   .block{padding:44px 0}
   .cards,ol{grid-template-columns:1fr;gap:15px}
@@ -217,11 +217,11 @@ form .primary{margin-top:14px;width:100%}
 
 /* Controles de sonido y marca */
 #music{margin-left:auto;width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:white;color:var(--blue)}
-#music:is(:hover,[aria-expanded=true]){color:white;background:var(--blue)}
-#player{position:fixed;top:81px;right:3vw;width:min(380px,94vw);padding:10px;border-radius:18px;box-shadow:0 12px 45px #162c5640;background:white;z-index:6;border:1px solid var(--line)}
-#player .row{padding:0 4px 7px 8px;font-size:14px;color:var(--blue)}
-#stopMusic{width:34px;height:34px}
-#video iframe{width:100%;height:clamp(200px,52vw,215px);border:0;border-radius:10px;display:block}
+#music:is(:hover,[aria-pressed=true]){color:white;background:var(--blue)}
+#music[aria-pressed=true]{box-shadow:0 0 0 4px var(--pale)}
+#music[aria-pressed=true] svg{animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.13)}}
+#audioError{position:fixed;top:80px;right:4vw;z-index:6;padding:14px;width:min(320px,92vw);background:white;box-shadow:var(--shadow);border-radius:14px}
 .brand span{display:flex;perspective:260px;transform:none;overflow:hidden;transition:visibility .35s,opacity .3s}
 .brand i{display:block;font-style:normal;transform:translateX(-30px) rotateY(85deg);opacity:0;transform-origin:left;transition:transform .28s ease-in,opacity .18s}
 .brand i:nth-last-child(-n+2){color:var(--blue)}
@@ -244,13 +244,56 @@ form .primary{margin-top:14px;width:100%}
 #removeTheme{border-radius:30px;border:1px solid #bacff8;padding:7px 16px;background:var(--pale);font-weight:550}
 #categorias{padding-top:20px;border-top:1px solid var(--line)}
 #categorias h2{font-size:clamp(24px,2.1vw,34px)}
-/* Trazado de los bordes. El rectángulo se adapta a cada botón. */
+/* El mismo tono identifica la categoría en los accesos, filtros y fichas. */
+[data-group="Llaveros"]{--accent:#925503;--wash:#fff4d9;--edge:#eda825}
+[data-group="Interactivos"]{--accent:#7042b7;--wash:#f3edff;--edge:#9860e6}
+[data-group="Tecnología"]{--accent:#1267ac;--wash:#e6f4ff;--edge:#2b98eb}
+[data-group="Hogar"]{--accent:#127356;--wash:#e3f7ee;--edge:#2db78c}
+[data-group="Gaming"]{--accent:#b83441;--wash:#ffeced;--edge:#ed5962}
+.quick a{border-radius:16px;--stroke:0px}
+.quick a[data-group] svg,.filters [data-group] svg{color:var(--accent)}
+.quick a[data-group] svg{box-sizing:content-box;padding:9px;background:var(--wash);border-radius:13px}
+.quick a[data-group]:is(:hover,.selected,:focus-visible),
+.filters [data-group][aria-pressed=false]:is(:hover,:focus-visible){
+  background:var(--wash);color:var(--accent);border-color:var(--edge)
+}
+.filters [data-group][aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+.filters [data-group][aria-pressed=true] svg{color:inherit}
+article[data-group] .top svg{background:var(--wash);color:var(--accent)}
+article[data-group] small{color:var(--accent);font-weight:500}
+article[data-group]:is(:hover,:focus-within){border-color:var(--edge);box-shadow:0 8px 25px var(--wash)}
+article[data-group] button:is(:hover,:focus-visible){color:var(--accent)}
+
+/* Cuatro segmentos comparten una sola máscara que sigue el radio del botón. */
 :is([data-effect],.contact,.primary,.secondary,.themes button,#split){position:relative}
-svg.outline:not([hidden]){position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:currentColor;stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100;transform:none!important;transition:stroke-dashoffset .23s}
-.outline rect{width:calc(100% - 2px);height:calc(100% - 2px);rx:12px}
-.filters .outline rect,#split .outline rect{rx:22px}
-.quick a{border-radius:16px}
-:is(a,button):is(:focus-visible,.pulse) .outline{stroke-dashoffset:0;transition-duration:.72s}
+#split{--stroke:0px}
+.outline{
+  position:absolute;inset:calc(-1 * var(--stroke,1px));pointer-events:none;
+  border-radius:inherit;padding:2px;overflow:hidden;color:var(--edge,currentColor);
+  -webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+  mask-composite:exclude
+}
+.primary .outline,.contact .outline,.themes [aria-pressed=true] .outline,.filters [aria-pressed=true] .outline{color:var(--edge,#95c8ff)}
+.outline i,.outline i:before{position:absolute;inset:0}
+.outline i:before{content:"";background:currentColor;transition:transform .19s ease-in}
+.outline i:nth-child(1){clip-path:polygon(0 0,100% 0,50% 51%)}
+.outline i:nth-child(2){clip-path:polygon(100% 0,100% 100%,49% 50%)}
+.outline i:nth-child(3){clip-path:polygon(0 100%,100% 100%,50% 49%)}
+.outline i:nth-child(4){clip-path:polygon(0 0,0 100%,51% 50%)}
+.outline i:nth-child(odd):before{transform:scaleX(0)}
+.outline i:nth-child(even):before{transform:scaleY(0)}
+:is(a,button):is(:focus-visible,.pulse) .outline i:before{
+  transform:scale(1);transition:transform .54s cubic-bezier(.25,.65,.26,1)
+}
+@media(hover:hover){
+  :is(a,button):hover .outline i:before{transform:scale(1);transition:transform .54s cubic-bezier(.25,.65,.26,1)}
+}
+@media(max-width:740px){
+  .quick a[data-group]{padding:0 11px;gap:7px}
+  .quick a[data-group] svg{font-size:16px;padding:7px}
+}
 [data-effect=key] svg:first-child{transform-origin:70% 30%}
 [data-effect=signal] path{--wave:0}
 [data-effect=signal] path:nth-child(2){--wave:1}
@@ -263,7 +306,7 @@ svg.outline:not([hidden]){position:absolute;inset:0;width:100%;height:100%;point
 [data-effect=build]{--move:build}
 [data-effect]:is(:focus-visible,.pulse) svg:first-child{animation:var(--move,none) .88s ease-in-out}
 @media(hover:hover){
-  :is(a,button):hover .outline{stroke-dashoffset:0;transition-duration:.72s}
+
   [data-effect]:hover svg:first-child{animation:var(--move,none) .88s ease-in-out}
   [data-effect=signal]:hover path{animation:wave .5s calc(var(--wave)*.115s) ease}
 }
@@ -286,6 +329,6 @@ svg.outline:not([hidden]){position:absolute;inset:0;width:100%;height:100%;point
   .brand span{left:-4px;top:100%;padding:6px 10px;background:white;border-radius:8px;box-shadow:var(--shadow)}
 }
 @media(prefers-reduced-motion:reduce){
-  [data-effect] svg,[data-effect] path,.stars i{animation:none!important}
+  [data-effect] svg,[data-effect] path,.stars i,#music svg{animation:none!important}
   .brand i,.outline{transition:none!important}
 }

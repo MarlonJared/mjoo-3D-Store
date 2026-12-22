@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=studio-4">
-<script defer src="app.js?v=studio-4"></script>
+<link rel="stylesheet" href="style.css?v=studio-5">
+<script defer src="app.js?v=studio-5"></script>
 <script defer src="emblema.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","serviceType":"Impresión 3D personalizada","provider":{"@type":"Organization","name":"MJOO 3D","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://www.instagram.com/marlon_gamedev/","https://x.com/Marlon_GameDev"]}}
@@ -23,13 +23,12 @@
 <header><div class="wrap bar">
 <a href="#inicio" class="brand" aria-label="MJOO 3D · Inicio"><img src="assets/logo.png" alt="" width="56" height="56"><span aria-hidden="true"><i style="--n:0">M</i><i style="--n:1">J</i><i style="--n:2">O</i><i style="--n:3">O</i><i style="--n:4">3</i><i style="--n:5">D</i></span></a>
 <nav id="nav"><a href="#inicio" class="current">Inicio</a><a href="#colecciones">Universos</a><a href="#categorias">Categorías</a><a href="#pedidos">Cómo pedir</a></nav>
-<button id="music" aria-expanded="false" aria-controls="player" aria-label="Música" title="Música"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg></button>
+<button id="music" aria-pressed="false" aria-controls="soundtrack" aria-label="Música de fondo" title="Reproducir música"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg></button>
 <button class="contact" data-order>Hacer un pedido <svg aria-hidden="true"><use href="#i-go"/></svg></button>
 <button id="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </div></header>
-<aside id="player" aria-label="Música de la tienda" hidden>
-<div class="row"><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/HoZ1oWvi2Bo">Beauty · Abrir en YouTube ↗</a><button id="stopMusic" aria-label="Cerrar y detener música"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
-<div id="video"></div></aside>
+<audio id="soundtrack" loop preload="none" src="assets/test_music.mp3"></audio>
+<div id="audioError" role="alert" hidden>No se pudo reproducir la pista. Pulsa la nota para volver a intentarlo.</div>
 <main>
 <section class="hero">
 
