@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MJOO 3D | Impresión 3D por encargo en Bogotá</title>
+<meta name="description" content="Pide impresiones 3D personalizadas en Bogotá. Explora llaveros articulados, clickers, piezas NFC, decoración y accesorios gamer. Cotiza tu idea con Marlon.">
+<meta name="theme-color" content="#080d17">
+<meta property="og:title" content="MJOO 3D · Impresión 3D a tu medida">
+<meta property="og:description" content="Desde llaveros hasta accesorios gamer. Diseña tu encargo con Marlon en Bogotá.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","serviceType":"Impresión 3D personalizada","provider":{"@type":"Organization","name":"MJOO 3D","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://www.instagram.com/marlon_gamedev/","https://x.com/Marlon_GameDev"]}}
+</script>
+</head>
+<body id="inicio">
+<svg hidden xmlns="http://www.w3.org/2000/svg"><symbol id="i-key" viewBox="0 0 24 24"><path d="M14 14a6 6 0 1 0-4-4L2 18v4h4v-3h3v-3h3z M16 7h.1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-3 3 M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l3-3"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M3 4h6a3 3 0 1 1 6 0h5v6a3 3 0 1 0 0 6v5h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6z"/></symbol><symbol id="i-click" viewBox="0 0 24 24"><path d="M8 10a4 4 0 1 1 5 0 M5 13a8 8 0 1 1 11 0 M10 16V7a1.5 1.5 0 0 1 3 0v6l6 2v4l-2 3h-7l-5-6q0-3 5 0"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 9q3 3 0 6 M9 6q5 6 0 12 M13 4q7 8 0 16 M17 2q9 10 0 20"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5v11l-10 5-10-5z M2 7l10 5 10-5 M12 12v11 M7 5l10 5"/></symbol><symbol id="i-game" viewBox="0 0 24 24"><path d="M7 6h10q4 0 5 10t-6-1H8Q1 26 2 16T7 6z M8 9v4m-2-2h4m5 1h.1m2-2h.1"/></symbol><symbol id="i-pc" viewBox="0 0 24 24"><path d="M2 3h20v14H2z M12 17v4m-5 0h10"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-13 8l-6 2 2-6A9 9 0 1 1 21 11z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol></svg>
+<header><div class="wrap bar">
+<a href="#inicio" class="brand"><img src="assets/logo.png" alt="" width="41" height="41">MJOO <b>3D</b></a>
+<nav id="nav"><a href="#inicio" class="current">Inicio</a><a href="#catalogo">Catálogo</a><a href="#colecciones">Colecciones</a><a href="#pedidos">Cómo pedir</a></nav>
+<button class="contact" data-order>Hacer un pedido <svg aria-hidden="true"><use href="#i-go"/></svg></button>
+<button id="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="stars" aria-hidden="true"></div>
+<div class="wrap intro">
+<div class="copy">
+<div class="eyebrow"><span class="light"></span> Taller de impresión 3D</div>
+<h1>Tu mundo,<br><em>en 3D.</em></h1>
+<p>Llaveros, figuras y accesorios personalizados. <br>Elige un diseño o cuéntame tu idea y la imprimo por encargo.</p>
+<div class="actions"><a class="primary" href="#catalogo">Ver catálogo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="secondary" data-order><svg aria-hidden="true"><use href="#i-chat"/></svg> Cotizar mi idea</button></div>
+</div>
+<div class="stage">
+<div class="floor"></div><div class="beam"></div>
+<div class="orbit"><div></div></div>
+<div class="float"><img src="logo en png.png" width="500" height="500" alt="Logo geométrico de MJOO 3D"></div>
+<button id="motion" aria-label="Pausar animaciones"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+</div>
+<a class="scroll" href="#catalogo"><svg aria-hidden="true"><use href="#i-down"/></svg> Explorar</a>
+</div>
+</section>
+<section id="catalogo" class="wrap block">
+<div class="eyebrow slash">Catálogo</div>
+<div class="row"><h2>Explora por categoría</h2><span class="count" aria-live="polite">10 categorías</span></div>
+<div class="filters" aria-label="Filtrar categorías"><button aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg>Todo</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-key"/></svg>Llaveros</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-puzzle"/></svg>Interactivos</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-wifi"/></svg>Tecnología</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-home"/></svg>Hogar</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-game"/></svg>Gaming</button></div>
+<div class="cards">
+<article data-group="Llaveros" id="cat-1">
+<div class="media"></div>
+<div class="top"><svg aria-hidden="true"><use href="#i-key"/></svg><small>/01</small></div>
+<h3><button data-order="Llaveros">Llaveros <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
+<p>Un nombre, un símbolo o un diseño para llevar contigo.</p>
+</article>
+<article data-group="Llaveros" id="cat-2">
+<div class="media"></div>
+<div class="top"><svg aria-hidden="true"><use href="#i-link"/></svg><small>/02</small></div>
+<h3><button data-order="Llaveros articulados">Llaveros articulados <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
+<p>Miniaturas con partes móviles para tus llaves o mochila.</p>
+</article>
+<article data-group="Interactivos" id="cat-3">
+<div class="media"></div>
+<div class="top"><svg aria-hidden="true"><use href="#i-puzzle"/></svg><small>/03</small></div>
+<h3><button data-order="Antiestrés y didácticos">Antiestrés y didácticos <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
+<p>Piezas para girar, encajar y explorar con las manos.</p>
+</article>
+<article data-group="Interactivos" id="cat-4">
+<div class="media"></div>
+<div class="top"><svg aria-hidden="true"><use href="#i-click"/></svg><small>/04</small></div>
+<h3><button data-order="Clickers">Clickers <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
+<p>Botones táctiles con el diseño que elijas.</p>
+</article>
+<article data-group="Tecnología" id="cat-5">
+<div class="media"></div>
+<div class="top"><svg aria-hidden="true"><use href="#i-wifi"/></svg><small>/05</small></div>
+<h3><button data-order="Impresiones con NFC">Impresiones con NFC <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
+<p>Comparte tu perfil, portafolio o menú con un toque.</p>
+</article>
+<article data-group="Hogar" id="cat-6">
+<div class="media"></div>
+<div class="top"><svg aria-hidden="true"><use href="#i-home"/></svg><small>/06</small></div>
+<h3><button data-order="Decoración de hogar">Decoración de hogar <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
+<p>Figuras, adornos y detalles a medida para tus espacios.</p>
+</article>
+<article data-group="Hogar" id="cat-7">
+<div class="media"></div>
+<div class="top"><svg aria-hidden="true"><use href="#i-box"/></svg><small>/07</small></div>
+<h3><button data-order="Contenedores">Contenedores <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
+<p>Organizadores para el escritorio, juegos y accesorios.</p>
+</article>
+<article data-group="Gaming" id="cat-8">
+<div class="media"></div>
+<div class="top"><svg aria-hidden="true"><use href="#i-game"/></svg><small>/08</small></div>
+<h3><button data-order="Geek y gamer">Geek y gamer <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
+<p>Figuras y accesorios inspirados en tus universos favoritos.</p>
+</article>
+<article data-group="Gaming" id="cat-9">
+<div class="media"></div>
+<div class="top"><svg aria-hidden="true"><use href="#i-game"/></svg><small>/09</small></div>
+<h3><button data-order="Accesorios para consolas">Accesorios para consolas <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
+<p>Soportes para mandos y accesorios de Nintendo, Xbox y PlayStation.</p>
+</article>
+<article data-group="Gaming" id="cat-10">
+<div class="media"></div>
+<div class="top"><svg aria-hidden="true"><use href="#i-pc"/></svg><small>/10</small></div>
+<h3><button data-order="Decoración para PC">Decoración para PC <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
+<p>Detalles a medida para la carcasa de tu PC. Cuéntame qué modelo tienes.</p>
+</article>
+</div></section>
+<section id="colecciones" class="block"><div class="wrap">
+<div class="eyebrow slash">Colecciones</div><div class="row"><h2>Elige tu universo</h2><div class="controls"><button aria-label="Temas anteriores"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><button aria-label="Temas siguientes"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+<p>Selecciona un tema para consultar un diseño por encargo.</p>
+<div class="themes"><button data-order="Diseño de Harry Potter">Harry Potter <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Minecraft">Minecraft <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Pokémon">Pokémon <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Marvel">Marvel <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de LEGO">LEGO <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Halo">Halo <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Animalitos">Animalitos <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de League of Legends">League of Legends <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Nintendo">Nintendo <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Mario Bros">Mario Bros <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de One Piece">One Piece <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Hora de Aventura">Hora de Aventura <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Star Wars">Star Wars <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Batman">Batman <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Riot Games">Riot Games <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Valorant">Valorant <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de TFT">TFT <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Runaterra">Runaterra <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Supercell">Supercell <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Clash Royale">Clash Royale <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Clash of Clans">Clash of Clans <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Hay Day">Hay Day <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Sonic">Sonic <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Fortnite">Fortnite <svg aria-hidden="true"><use href="#i-go"/></svg></button></div>
+</div></section>
+<section class="wrap block" id="pedidos"><div class="eyebrow slash">Cómo pedir</div><h2>De tu idea a la impresión</h2>
+<ol><li><h3>Elige tu pieza</h3><p>Parte del catálogo o describe un diseño propio. Añade colores, medidas y cantidad.</p></li>
+<li><h3>Escríbeme por Instagram</h3><p>Copia tu solicitud, pégala en el chat y adjunta tus fotos, bocetos o enlaces de referencia.</p></li>
+<li><h3>Confirma el encargo</h3><p>Revisamos el diseño, la cotización, el plazo y la entrega antes de imprimir.</p></li></ol><button class="primary" data-order><svg aria-hidden="true"><use href="#i-chat"/></svg> Pedir por encargo</button></section>
+</main>
+<footer><div class="wrap bar"><strong>MJOO 3D · Bogotá, Colombia</strong><a href="https://marlonjared.github.io/web/acerca-de.html">Marlon Jared Ospina Ochoa <svg aria-hidden="true"><use href="#i-go"/></svg></a><a href="https://www.instagram.com/marlon_gamedev/">Instagram</a><a href="https://x.com/Marlon_GameDev">X</a></div></footer>
+<dialog aria-labelledby="title">
+<button id="close" aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+<div class="eyebrow slash">MJOO 3D</div><h2 id="title">Cotiza tu idea</h2>
+<form>
+<label>Pieza o tema<input name="piece" required maxlength="100" placeholder="Ej. Llavero articulado"></label>
+<label>Cantidad<input type="number" name="qty" min="1" required value="1"></label>
+<label>Detalles (opcional)<textarea name="notes" rows="3" maxlength="900" placeholder="Medidas, colores, ciudad o enlace al modelo…"></textarea></label>
+<button class="primary">Preparar mensaje <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</form>
+<div id="ready" hidden><p>Copia el texto y envíamelo por mensaje directo a <strong>@marlon_gamedev</strong>. Puedes adjuntar tus referencias en el chat.</p>
+<textarea id="message" rows="6" aria-label="Mensaje para Instagram"></textarea>
+<div class="actions"><button id="copy" class="secondary">Copiar</button><a class="primary" target="_blank" rel="noopener" href="https://www.instagram.com/marlon_gamedev/">Abrir Instagram <svg aria-hidden="true"><use href="#i-go"/></svg></a></div>
+<div role="status"></div><button id="edit">Editar encargo</button></div>
+</dialog>
+</body></html>
+
+
