@@ -57,9 +57,9 @@ em{font-style:normal;color:var(--blue)}
 #motion,#split{border-radius:30px;height:38px;background:var(--pale);font-weight:550;color:#244ea9}
 #motion{width:38px}
 #split{padding:0 16px}
-.stars{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.stars{position:absolute;inset:0;pointer-events:none;z-index:0}
 .stars i{position:absolute;border-radius:50%;background:currentColor;animation:rise 8s infinite alternate ease-in-out}
-@keyframes rise{from{opacity:.08}to{transform:translate(14px,-55px);opacity:.6}}
+@keyframes rise{from{opacity:.24}to{transform:translate(14px,-55px);opacity:.96}}
 .hero:is(.paused,.offscreen) *{animation-play-state:paused}
 .quick{background:white;border-block:1px solid var(--line)}
 .quick .wrap,.filters,.themes{overflow-x:auto;scrollbar-width:thin}
@@ -83,7 +83,7 @@ h3{font-size:21px;line-height:1.3;letter-spacing:-.025em;margin-bottom:9px}
 h3 button{width:100%;text-align:left;justify-content:space-between;letter-spacing:inherit}
 h3 button:after{content:"";position:absolute;inset:0;border-radius:20px}
 h3 svg,.themes svg,footer svg{font-size:15px;color:var(--muted)}
-#colecciones,footer{background:white;border-block:1px solid var(--line)}
+footer{background:white;border-block:1px solid var(--line)}
 .controls{gap:8px}
 .controls button,#close{border-radius:50%;width:40px;height:40px}
 .controls button:first-child svg{transform:rotate(180deg)}
@@ -147,7 +147,7 @@ form .primary{margin-top:14px;width:100%}
   #menu{display:flex!important;width:40px;height:40px;font-size:21px}
   nav{display:none;inset:100% 0 auto;background:white;transform:none;padding:10px 0 16px;box-shadow:var(--shadow);gap:0}
   nav.open{display:flex;flex-direction:column}
-  .contact{margin-left:auto}
+  #music{margin-left:auto}
   .bar{min-height:68px;gap:13px}
   .actions>*{padding:0 14px;font-size:14px}
   .cards{grid-template-columns:repeat(2,1fr)}
@@ -213,4 +213,79 @@ form .primary{margin-top:14px;width:100%}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*:before,*:after{transition:none!important}
+}
+
+/* Controles de sonido y marca */
+#music{margin-left:auto;width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:white;color:var(--blue)}
+#music:is(:hover,[aria-expanded=true]){color:white;background:var(--blue)}
+#player{position:fixed;top:81px;right:3vw;width:min(380px,94vw);padding:10px;border-radius:18px;box-shadow:0 12px 45px #162c5640;background:white;z-index:6;border:1px solid var(--line)}
+#player .row{padding:0 4px 7px 8px;font-size:14px;color:var(--blue)}
+#stopMusic{width:34px;height:34px}
+#video iframe{width:100%;height:clamp(200px,52vw,215px);border:0;border-radius:10px;display:block}
+.brand span{display:flex;perspective:260px;transform:none;overflow:hidden;transition:visibility .35s,opacity .3s}
+.brand i{display:block;font-style:normal;transform:translateX(-30px) rotateY(85deg);opacity:0;transform-origin:left;transition:transform .28s ease-in,opacity .18s}
+.brand i:nth-last-child(-n+2){color:var(--blue)}
+.brand i:nth-child(5){margin-left:5px}
+.brand:is(:hover,:focus-visible) i{transform:none;opacity:1;transition:.42s cubic-bezier(.15,.84,.22,1.18) calc(var(--n)*45ms)}
+.stars i{box-shadow:0 0 6px currentColor}
+.stars i:nth-child(3n){border-radius:1px}
+#colecciones,#categorias{scroll-margin-top:16px}
+#colecciones{position:relative}
+#colecciones h2{margin-bottom:10px}
+.find{margin-top:14px}
+.find label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.find input{width:min(100%,410px);border:1px solid #bccae1;border-radius:12px;padding:11px 15px;font-size:15px;background:white}
+.themes{margin-top:14px;min-height:0;grid-template-rows:repeat(2,max-content)}
+.themes button{min-height:44px;justify-content:center;padding:10px 18px;border-radius:12px}
+.themes button[aria-pressed=true]{background:var(--blue);color:white}
+.themes button[aria-pressed=true]:before{content:'✓'}
+#activeTheme,#noResults,#noTheme{display:flex;align-items:center;flex-wrap:wrap;gap:14px;font-size:15px;margin-bottom:16px}
+#activeTheme button,#noResults button,#noTheme button{color:var(--blue)}
+#removeTheme{border-radius:30px;border:1px solid #bacff8;padding:7px 16px;background:var(--pale);font-weight:550}
+#categorias{padding-top:20px;border-top:1px solid var(--line)}
+#categorias h2{font-size:clamp(24px,2.1vw,34px)}
+/* Trazado de los bordes. El rectángulo se adapta a cada botón. */
+:is([data-effect],.contact,.primary,.secondary,.themes button,#split){position:relative}
+svg.outline:not([hidden]){position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:currentColor;stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100;transform:none!important;transition:stroke-dashoffset .23s}
+.outline rect{width:calc(100% - 2px);height:calc(100% - 2px);rx:12px}
+.filters .outline rect,#split .outline rect{rx:22px}
+.quick a{border-radius:16px}
+:is(a,button):is(:focus-visible,.pulse) .outline{stroke-dashoffset:0;transition-duration:.72s}
+[data-effect=key] svg:first-child{transform-origin:70% 30%}
+[data-effect=signal] path{--wave:0}
+[data-effect=signal] path:nth-child(2){--wave:1}
+[data-effect=signal] path:nth-child(3){--wave:2}
+[data-effect=signal] path:nth-child(4){--wave:3}
+[data-effect=signal]:is(:focus-visible,.pulse) path{animation:wave .5s calc(var(--wave)*.115s) ease}
+[data-effect=key]{--move:swing}
+[data-effect=spin],[data-effect=all]{--move:spin3d}
+[data-effect=game]{--move:glitch}
+[data-effect=build]{--move:build}
+[data-effect]:is(:focus-visible,.pulse) svg:first-child{animation:var(--move,none) .88s ease-in-out}
+@media(hover:hover){
+  :is(a,button):hover .outline{stroke-dashoffset:0;transition-duration:.72s}
+  [data-effect]:hover svg:first-child{animation:var(--move,none) .88s ease-in-out}
+  [data-effect=signal]:hover path{animation:wave .5s calc(var(--wave)*.115s) ease}
+}
+@keyframes swing{20%{transform:rotate(-34deg)}44%{transform:rotate(27deg)}62%{transform:rotate(-16deg)}82%{transform:rotate(9deg)}}
+@keyframes spin3d{0%{transform:perspective(90px) rotateY(0)}50%{transform:perspective(90px) rotateY(180deg) scale(1.25)}100%{transform:perspective(90px) rotateY(360deg)}}
+@keyframes wave{0%,100%{opacity:1}35%{opacity:.1}75%{opacity:1;stroke:#29bcff;stroke-width:3}}
+@keyframes build{0%{clip-path:inset(100% 0 0)}25%{clip-path:inset(72% 0 0)}50%{clip-path:inset(42% 0 0)}75%{clip-path:inset(0);transform:translateY(-3px)}100%{clip-path:inset(0);transform:none}}
+@keyframes glitch{10%,31%,55%{transform:translate(-2px,1px);filter:drop-shadow(3px 0 #ff5353) drop-shadow(-2px 0 #45dcff)}20%,40%,64%{transform:translate(2px,-1px);filter:drop-shadow(-3px 0 #45dcff)}50%,75%{transform:none;filter:none}}
+@media(min-width:800px){.find{position:absolute;right:110px;top:24px;width:min(34vw,395px);margin:0}}
+@media(max-width:1150px){nav{gap:18px;left:48%}}
+@media(max-width:1000px){nav{left:0}}
+@media(max-width:490px){
+  #music{width:36px;height:36px}
+  .brand span{font-size:14px}
+  #searchTheme{font-size:16px}
+  #colecciones .row{gap:6px}
+  #colecciones h2{font-size:24px}
+}
+@media(max-width:420px){
+  .brand span{left:-4px;top:100%;padding:6px 10px;background:white;border-radius:8px;box-shadow:var(--shadow)}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-effect] svg,[data-effect] path,.stars i{animation:none!important}
+  .brand i,.outline{transition:none!important}
 }

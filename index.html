@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=studio-2">
-<script defer src="app.js?v=studio-2"></script>
+<link rel="stylesheet" href="style.css?v=studio-4">
+<script defer src="app.js?v=studio-4"></script>
 <script defer src="emblema.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","serviceType":"Impresión 3D personalizada","provider":{"@type":"Organization","name":"MJOO 3D","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://www.instagram.com/marlon_gamedev/","https://x.com/Marlon_GameDev"]}}
@@ -21,14 +21,18 @@
 <body id="inicio">
 <svg hidden xmlns="http://www.w3.org/2000/svg"><symbol id="i-key" viewBox="0 0 24 24"><path d="M14 14a6 6 0 1 0-4-4L2 18v4h4v-3h3v-3h3z M16 7h.1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-3 3 M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l3-3"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M3 4h6a3 3 0 1 1 6 0h5v6a3 3 0 1 0 0 6v5h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6z"/></symbol><symbol id="i-click" viewBox="0 0 24 24"><path d="M8 10a4 4 0 1 1 5 0 M5 13a8 8 0 1 1 11 0 M10 16V7a1.5 1.5 0 0 1 3 0v6l6 2v4l-2 3h-7l-5-6q0-3 5 0"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 9q3 3 0 6 M9 6q5 6 0 12 M13 4q7 8 0 16 M17 2q9 10 0 20"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5v11l-10 5-10-5z M2 7l10 5 10-5 M12 12v11 M7 5l10 5"/></symbol><symbol id="i-game" viewBox="0 0 24 24"><path d="M7 6h10q4 0 5 10t-6-1H8Q1 26 2 16T7 6z M8 9v4m-2-2h4m5 1h.1m2-2h.1"/></symbol><symbol id="i-pc" viewBox="0 0 24 24"><path d="M2 3h20v14H2z M12 17v4m-5 0h10"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-13 8l-6 2 2-6A9 9 0 1 1 21 11z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol></svg>
 <header><div class="wrap bar">
-<a href="#inicio" class="brand" aria-label="MJOO 3D · Inicio"><img src="assets/logo.png" alt="" width="56" height="56"><span>MJOO <b>3D</b></span></a>
-<nav id="nav"><a href="#inicio" class="current">Inicio</a><a href="#catalogo">Catálogo</a><a href="#colecciones">Colecciones</a><a href="#pedidos">Cómo pedir</a></nav>
+<a href="#inicio" class="brand" aria-label="MJOO 3D · Inicio"><img src="assets/logo.png" alt="" width="56" height="56"><span aria-hidden="true"><i style="--n:0">M</i><i style="--n:1">J</i><i style="--n:2">O</i><i style="--n:3">O</i><i style="--n:4">3</i><i style="--n:5">D</i></span></a>
+<nav id="nav"><a href="#inicio" class="current">Inicio</a><a href="#colecciones">Universos</a><a href="#categorias">Categorías</a><a href="#pedidos">Cómo pedir</a></nav>
+<button id="music" aria-expanded="false" aria-controls="player" aria-label="Música" title="Música"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg></button>
 <button class="contact" data-order>Hacer un pedido <svg aria-hidden="true"><use href="#i-go"/></svg></button>
 <button id="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </div></header>
+<aside id="player" aria-label="Música de la tienda" hidden>
+<div class="row"><a target="_blank" rel="noopener noreferrer" href="https://youtu.be/HoZ1oWvi2Bo">Beauty · Abrir en YouTube ↗</a><button id="stopMusic" aria-label="Cerrar y detener música"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div id="video"></div></aside>
 <main>
 <section class="hero">
-<div class="stars" aria-hidden="true"></div>
+
 <div class="wrap intro">
 <div class="copy">
 <div class="eyebrow"><span class="light"></span> MJOO 3D Store · Bogotá</div>
@@ -37,6 +41,7 @@
 <div class="actions"><a class="primary" href="#catalogo">Ver catálogo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="secondary" data-order><svg aria-hidden="true"><use href="#i-chat"/></svg> Cotizar mi idea</button></div>
 </div>
 <div class="stage">
+<div class="stars" aria-hidden="true"></div>
 <div class="orbits" aria-hidden="true"></div>
 <canvas id="emblema" tabindex="0" aria-label="Emblema MJOO en 3D. Arrastra o usa las flechas para girar. Inicio restablece la vista."><img src="logo en png.png" alt="MJOO"></canvas>
 <div class="tools"><span>↔ Arrastra para girar</span><button id="split">Desarmar</button>
@@ -46,9 +51,17 @@
 </section>
 <div class="quick" aria-label="Accesos al catálogo"><div class="wrap"></div></div>
 <section id="catalogo" class="wrap block">
+<div id="colecciones">
 <div class="eyebrow slash">Catálogo</div>
-<div class="row"><h2>Explora por categoría</h2><span class="count" aria-live="polite">10 categorías</span></div>
+<div class="row"><h2>Elige tu universo</h2><div class="controls"><button aria-label="Temas anteriores"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><button aria-label="Temas siguientes"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+<div class="find"><label for="searchTheme">Buscar universo</label><input type="search" id="searchTheme" maxlength="80" placeholder="Buscar un universo…" autocomplete="off"></div>
+<div class="themes"><button aria-pressed="false">Harry Potter</button><button aria-pressed="false">Minecraft</button><button aria-pressed="false">Pokémon</button><button aria-pressed="false">Marvel</button><button aria-pressed="false">LEGO</button><button aria-pressed="false">Halo</button><button aria-pressed="false">Animalitos</button><button aria-pressed="false">League of Legends</button><button aria-pressed="false">Nintendo</button><button aria-pressed="false">Mario Bros</button><button aria-pressed="false">One Piece</button><button aria-pressed="false">Hora de Aventura</button><button aria-pressed="false">Star Wars</button><button aria-pressed="false">Batman</button><button aria-pressed="false">Riot Games</button><button aria-pressed="false">Valorant</button><button aria-pressed="false">TFT</button><button aria-pressed="false">Runaterra</button><button aria-pressed="false">Supercell</button><button aria-pressed="false">Clash Royale</button><button aria-pressed="false">Clash of Clans</button><button aria-pressed="false">Hay Day</button><button aria-pressed="false">Sonic</button><button aria-pressed="false">Fortnite</button></div>
+<p id="noTheme" hidden>No hay coincidencias. <button data-order>Consultar otro universo</button></p>
+</div>
+<div id="activeTheme" hidden><button id="removeTheme" aria-label="Quitar filtro de universo"></button><button data-order>Consultar este diseño ↗</button></div>
+<div class="row" id="categorias"><h2>Explora por categoría</h2><span class="count" aria-live="polite">10 categorías</span></div>
 <div class="filters" aria-label="Filtrar categorías"><button aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg>Todo</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-key"/></svg>Llaveros</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-puzzle"/></svg>Interactivos</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-wifi"/></svg>Tecnología</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-home"/></svg>Hogar</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-game"/></svg>Gaming</button></div>
+<div id="noResults" hidden>Sin coincidencias para estos filtros. <button id="clearFilters">Ver todo</button></div>
 <div class="cards">
 <article data-group="Llaveros" id="cat-1">
 <div class="media"></div>
@@ -111,11 +124,7 @@
 <p>Detalles a medida para la carcasa de tu PC. Cuéntame qué modelo tienes.</p>
 </article>
 </div></section>
-<section id="colecciones" class="block"><div class="wrap">
-<div class="eyebrow slash">Colecciones</div><div class="row"><h2>Elige tu universo</h2><div class="controls"><button aria-label="Temas anteriores"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><button aria-label="Temas siguientes"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
-<p>Selecciona un tema para consultar un diseño por encargo.</p>
-<div class="themes"><button data-order="Diseño de Harry Potter">Harry Potter <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Minecraft">Minecraft <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Pokémon">Pokémon <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Marvel">Marvel <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de LEGO">LEGO <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Halo">Halo <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Animalitos">Animalitos <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de League of Legends">League of Legends <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Nintendo">Nintendo <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Mario Bros">Mario Bros <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de One Piece">One Piece <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Hora de Aventura">Hora de Aventura <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Star Wars">Star Wars <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Batman">Batman <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Riot Games">Riot Games <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Valorant">Valorant <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de TFT">TFT <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Runaterra">Runaterra <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Supercell">Supercell <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Clash Royale">Clash Royale <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Clash of Clans">Clash of Clans <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Hay Day">Hay Day <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Sonic">Sonic <svg aria-hidden="true"><use href="#i-go"/></svg></button><button data-order="Diseño de Fortnite">Fortnite <svg aria-hidden="true"><use href="#i-go"/></svg></button></div>
-</div></section>
+
 <section class="wrap block" id="pedidos"><div class="eyebrow slash">Cómo pedir</div><h2>De tu idea a la impresión</h2>
 <ol><li><h3>Elige tu pieza</h3><p>Parte del catálogo o describe un diseño propio. Añade colores, medidas y cantidad.</p></li>
 <li><h3>Escríbeme por Instagram</h3><p>Comparte el pedido con @marlon_gamedev y adjunta tus fotos o bocetos en el chat.</p></li>
