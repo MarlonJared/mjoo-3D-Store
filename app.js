@@ -31,38 +31,7 @@ const preference = matchMedia('(prefers-reduced-motion: reduce)');
 setPause(preference.matches);
 preference.onchange = e => setPause(e.matches);
 motion.onclick = () => setPause(!$('.hero').classList.contains('paused'));
-const hero = $('.hero'), stage = $('.stage'), tilt = $('.tilt');
 const touch = matchMedia('(pointer: coarse)');
-function updateHint(){
-  $('.hint').textContent = touch.matches ? 'Desliza sobre el logo' : 'Mueve el cursor';
-}
-touch.onchange = updateHint;
-updateHint();
-let frame = 0, visible = true;
-function resetTilt(){
-  cancelAnimationFrame(frame);
-  frame = 0;
-  tilt.style.transform = '';
-}
-new IntersectionObserver(([entry])=>{
-  visible = entry.isIntersecting;
-  hero.classList.toggle('offscreen', !visible);
-  if (!visible) resetTilt();
-}).observe(hero);
-hero.onpointermove = event => {
-  if(frame || !visible || hero.classList.contains('paused')) return;
-  const mobile = event.pointerType !== 'mouse';
-  if(mobile && !stage.contains(event.target)) return;
-  frame = requestAnimationFrame(()=>{
-    frame = 0;
-    const rect = (mobile ? stage : hero).getBoundingClientRect();
-    const x = (event.clientX - rect.left)/rect.width - .5;
-    const y = (event.clientY - rect.top)/rect.height - .5;
-    tilt.style.transform = 'rotateX('+(-32*y)+'deg) rotateY('+(50*x)+'deg)';
-  });
-};
-hero.onpointerleave = hero.onpointercancel = resetTilt;
-hero.onpointerup = e => { if(e.pointerType !== 'mouse') resetTilt(); };
 for(let n=0; n<(touch.matches?18:35); n++){
   const star = document.createElement('i');
   const size = 1 + Math.random()*2.4;
@@ -92,6 +61,13 @@ addEventListener('scroll',trackSection,{passive:true});
 trackSection();
 
 const filters = all('.filters button');
+filters.slice(1).forEach((filter,index)=>{
+  const link=document.createElement('a');
+  link.href='#catalogo';
+  link.innerHTML='<small>0'+(index+1)+'</small>'+filter.innerHTML;
+  link.onclick=()=>filter.click();
+  $('.quick .wrap').append(link);
+});
 filters.forEach(button => button.onclick = () => {
   filters.forEach(b => b.setAttribute('aria-pressed',String(b===button)));
   const group = button.textContent.trim();
@@ -203,20 +179,40 @@ form.onsubmit = event => {
   form.hidden = true;
   ready.hidden = false;
   dialog.scrollTop = 0;
+  resetCopy();
   $('#copy').focus();
 };
-$('#copy').onclick = async () => {
-  const status = $('[role=status]');
-  try {
-    await navigator.clipboard.writeText(message.value);
-    status.textContent = 'Copiado. Pégalo en el chat de Instagram.';
-  } catch {
+const copy = $('#copy'), chat = $('#openChat'), statusLine = $('[role=status]');
+function resetCopy(){
+  copy.hidden=false;
+  chat.hidden=true;
+  statusLine.textContent='';
+}
+copy.onclick = async () => {
+  const text=message.value;
+  if(!text.trim()){statusLine.textContent='Escribe un mensaje antes de copiar.';return}
+  statusLine.textContent='Copiando…';
+  let copied=false;
+  try{
+    await navigator.clipboard.writeText(text);
+    copied=true;
+  }catch{
     message.focus();
     message.select();
-    status.textContent = 'Texto seleccionado. Usa la opción Copiar de tu dispositivo.';
+    try{copied=document.execCommand('copy')}catch{}
   }
+  if(message.value!==text)return;
+  if(!copied){
+    statusLine.textContent='Copia el texto seleccionado manualmente antes de abrir el chat.';
+  }else{
+    copy.hidden=true;
+    statusLine.textContent=touch.matches?'¡Copiado! Mantén pulsado el campo de Instagram y elige Pegar.':'¡Copiado! Pega el pedido en Instagram con Ctrl + V o ⌘ + V.';
+  }
+  chat.hidden=false;
+  if(copied)chat.focus();
 };
-message.oninput = () => $('[role=status]').textContent = '';
+message.oninput=resetCopy;
+chat.onclick=()=>{copy.hidden=false};
 const rail = $('.themes');
 const [prev,next] = all('.controls button');
 function railState(){
@@ -231,3 +227,9 @@ next.onclick = () => slide(1);
 rail.onscroll = railState;
 new ResizeObserver(railState).observe(rail);
 railState();
+
+// Las fuentes de sistema varían de ancho entre Android, iOS y Windows.
+const titleHero = $('h1');
+new ResizeObserver(()=>{
+  titleHero.style.setProperty('--fit',Math.min(1,titleHero.clientWidth/titleHero.scrollWidth));
+}).observe(titleHero);

@@ -13,6 +13,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+<script defer src="emblema.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","serviceType":"Impresión 3D personalizada","provider":{"@type":"Organization","name":"MJOO 3D","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://www.instagram.com/marlon_gamedev/","https://x.com/Marlon_GameDev"]}}
 </script>
@@ -30,20 +31,20 @@
 <div class="stars" aria-hidden="true"></div>
 <div class="wrap intro">
 <div class="copy">
-<div class="eyebrow"><span class="light"></span> Taller de impresión 3D</div>
-<h1>Tu idea,<br><em>capa a capa.</em></h1>
-<p>Imprimo en 3D tus llaveros, figuras y accesorios gamer. Elige una pieza o propón un diseño propio.</p>
+<div class="eyebrow"><span class="light"></span> Impresión 3D por encargo</div>
+<h1>Tu mundo<br><em>en 3D.</em></h1>
+<p>De un llavero articulado a tu setup gamer. Elige una pieza o cuéntame qué quieres imprimir.</p>
 <div class="actions"><a class="primary" href="#catalogo">Ver catálogo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="secondary" data-order><svg aria-hidden="true"><use href="#i-chat"/></svg> Cotizar mi idea</button></div>
 </div>
 <div class="stage">
-<div class="halo" aria-hidden="true"></div>
-<div class="float"><div class="tilt"><div class="gem"><img src="logo en png.png" width="500" height="500" alt="Logo geométrico de MJOO 3D"></div></div></div>
-<span class="hint" aria-hidden="true">Mueve el cursor</span>
-<button id="motion" aria-label="Pausar animaciones"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+<div class="backprint" aria-hidden="true">3D</div>
+<canvas id="emblema" tabindex="0" aria-label="Emblema MJOO en 3D. Arrastra o usa las flechas para girar. Inicio restablece la vista."><img src="logo en png.png" alt="MJOO"></canvas>
+<div class="tools"><span>↔ Arrastra para girar</span><button id="split">Desarmar</button>
+<button id="motion" aria-label="Pausar animaciones"><svg aria-hidden="true"><use href="#i-pause"/></svg></button></div>
 </div>
-<a class="scroll" href="#catalogo"><svg aria-hidden="true"><use href="#i-down"/></svg> Explorar</a>
 </div>
 </section>
+<div class="quick" aria-label="Accesos al catálogo"><div class="wrap"></div></div>
 <section id="catalogo" class="wrap block">
 <div class="eyebrow slash">Catálogo</div>
 <div class="row"><h2>Explora por categoría</h2><span class="count" aria-live="polite">10 categorías</span></div>
@@ -136,9 +137,9 @@
 <label>Detalles <span>(opcional)</span><textarea name="notes" rows="3" maxlength="900" placeholder="Ej. En azul, de 8 cm, para entregar en Bogotá."></textarea></label>
 <button class="primary">Revisar mensaje <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
 </form>
-<div id="ready" hidden><p>Revisa tu mensaje, cópialo y pégalo en el chat de <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/marlon_gamedev/">@marlon_gamedev ↗</a>. Allí puedes adjuntar fotos.</p>
+<div id="ready" hidden><p>Instagram abre el chat vacío. Copia tu pedido aquí y <strong>pégalo en el chat</strong> de @marlon_gamedev.</p>
 <textarea id="message" rows="6" aria-label="Mensaje para Instagram"></textarea>
-<div class="actions"><button id="copy" class="secondary">1. Copiar</button><a class="primary" target="_blank" rel="noopener noreferrer" href="https://ig.me/m/marlon_gamedev">2. Abrir Instagram <svg aria-hidden="true"><use href="#i-go"/></svg></a></div>
+<div class="actions"><button id="copy" class="primary">1. Copiar pedido</button><a id="openChat" hidden class="primary" target="_blank" rel="noopener noreferrer" href="https://ig.me/m/marlon_gamedev">2. Abrir Instagram ↗</a></div>
 <div role="status"></div><button id="edit">Editar encargo</button></div>
 <div class="channel-note">Instagram <span>·</span> <button class="whatsapp" disabled>WhatsApp próximamente</button></div>
 </dialog>
