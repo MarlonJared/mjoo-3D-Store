@@ -31,7 +31,39 @@ const preference = matchMedia('(prefers-reduced-motion: reduce)');
 setPause(preference.matches);
 preference.onchange = e => setPause(e.matches);
 motion.onclick = () => setPause(!$('.hero').classList.contains('paused'));
-for(let n=0; n<85; n++){
+const hero = $('.hero'), stage = $('.stage'), tilt = $('.tilt');
+const touch = matchMedia('(pointer: coarse)');
+function updateHint(){
+  $('.hint').textContent = touch.matches ? 'Desliza sobre el logo' : 'Mueve el cursor';
+}
+touch.onchange = updateHint;
+updateHint();
+let frame = 0, visible = true;
+function resetTilt(){
+  cancelAnimationFrame(frame);
+  frame = 0;
+  tilt.style.transform = '';
+}
+new IntersectionObserver(([entry])=>{
+  visible = entry.isIntersecting;
+  hero.classList.toggle('offscreen', !visible);
+  if (!visible) resetTilt();
+}).observe(hero);
+hero.onpointermove = event => {
+  if(frame || !visible || hero.classList.contains('paused')) return;
+  const mobile = event.pointerType !== 'mouse';
+  if(mobile && !stage.contains(event.target)) return;
+  frame = requestAnimationFrame(()=>{
+    frame = 0;
+    const rect = (mobile ? stage : hero).getBoundingClientRect();
+    const x = (event.clientX - rect.left)/rect.width - .5;
+    const y = (event.clientY - rect.top)/rect.height - .5;
+    tilt.style.transform = 'rotateX('+(-32*y)+'deg) rotateY('+(50*x)+'deg)';
+  });
+};
+hero.onpointerleave = hero.onpointercancel = resetTilt;
+hero.onpointerup = e => { if(e.pointerType !== 'mouse') resetTilt(); };
+for(let n=0; n<(touch.matches?18:35); n++){
   const star = document.createElement('i');
   const size = 1 + Math.random()*2.4;
   Object.assign(star.style, {
@@ -69,6 +101,77 @@ filters.forEach(button => button.onclick = () => {
 });
 
 const dialog = $('dialog'), form = $('form'), ready = $('#ready'), message = $('#message');
+const {piece, qty, notes} = form.elements;
+const ideas = $('#ideas');
+const options = [
+  ...all('article [data-order]').map(el=>el.dataset.order),
+  ...all('.themes button').map(el=>el.textContent.trim())
+];
+const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+let active = -1;
+function hideIdeas(){
+  ideas.hidden = true;
+  piece.setAttribute('aria-expanded','false');
+  piece.removeAttribute('aria-activedescendant');
+  active = -1;
+}
+function choose(value){
+  piece.value = value;
+  piece.focus();
+  hideIdeas();
+}
+function showIdeas(showAll=false){
+  hideIdeas();
+  const query = showAll ? '' : normalize(piece.value);
+  const matches = options.filter(text=>normalize(text).includes(query));
+  if(!matches.length) return;
+  ideas.replaceChildren();
+  matches.forEach((text,i)=>{
+    const option = document.createElement('div');
+    option.id = 'idea-'+i;
+    option.setAttribute('role','option');
+    option.textContent = text;
+    option.onclick = () => choose(text);
+    ideas.append(option);
+  });
+  ideas.hidden = false;
+  ideas.scrollTop = 0;
+  piece.setAttribute('aria-expanded','true');
+}
+piece.oninput = () => showIdeas();
+piece.onclick = () => showIdeas(true);
+ideas.onmousedown = e => e.preventDefault();
+$('#toggle').onmousedown = e => e.preventDefault();
+$('#toggle').onclick = () => {
+  piece.focus();
+  if(ideas.hidden) showIdeas(true);
+  else hideIdeas();
+};
+dialog.addEventListener('pointerdown',e=>{if(!e.target.closest('.field')) hideIdeas()});
+dialog.addEventListener('focusin',e=>{if(!e.target.closest('.field')) hideIdeas()});
+piece.onkeydown = e => {
+  if(e.key === 'Escape' && !ideas.hidden){e.preventDefault(); hideIdeas();return}
+  if(e.key === 'Tab'){hideIdeas();return}
+  if(e.key === 'Enter' && active >= 0){
+    e.preventDefault();
+    choose(ideas.children[active].textContent);
+    return;
+  }
+  if(!['ArrowUp','ArrowDown'].includes(e.key)) return;
+  e.preventDefault();
+  if(ideas.hidden) showIdeas();
+  if(ideas.hidden) return;
+  const size = ideas.children.length;
+  active = e.key==='ArrowDown' ? (active+1)%size : active<=0 ? size-1 : active-1;
+  Array.from(ideas.children).forEach((el,i)=>el.setAttribute('aria-selected',String(i===active)));
+  const item = ideas.children[active];
+  piece.setAttribute('aria-activedescendant',item.id);
+  item.scrollIntoView({block:'nearest'});
+};
+function updateQty(){ $('#minus').disabled = !(qty.valueAsNumber > 1); }
+qty.oninput = updateQty;
+$('#minus').onclick = () => { qty.stepDown(); updateQty(); };
+$('#plus').onclick = () => { qty.stepUp(); updateQty(); };
 function edit(){
   form.hidden = false;
   ready.hidden = true;
@@ -77,21 +180,29 @@ function edit(){
 all('[data-order]').forEach(button => button.onclick = () => {
   edit();
   form.reset();
-  form.elements.piece.value = button.dataset.order;
+  hideIdeas();
+  piece.value = button.dataset.order;
+  $('#title').textContent = 'Cuéntame tu idea';
+  updateQty();
   dialog.showModal();
-  form.elements.piece.focus();
+  dialog.scrollTop = 0;
+  piece.focus();
 });
 $('#close').onclick = () => dialog.close();
-$('#edit').onclick = edit;
+$('#edit').onclick = () => { edit(); $('#title').textContent = 'Cuéntame tu idea'; piece.focus(); };
 form.onsubmit = event => {
   event.preventDefault();
-  const {piece,qty,notes} = form.elements;
-  if(!piece.value.trim()){piece.value='';piece.reportValidity();return}
+  const product = piece.value.trim();
+  if(!product){piece.value='';piece.reportValidity();return}
+  hideIdeas();
+  $('#title').textContent = 'Tu mensaje';
   message.value = ['¡Hola, Marlon! Quisiera cotizar un encargo en MJOO 3D.',
-    'Pieza: '+piece.value.trim(),'Cantidad: '+qty.value,notes.value.trim(),
+    'Pieza: '+product,
+    'Cantidad: '+qty.value,notes.value.trim(),
     '¿Qué opciones y tiempos de entrega tienes?'].filter(Boolean).join('\n');
   form.hidden = true;
   ready.hidden = false;
+  dialog.scrollTop = 0;
   $('#copy').focus();
 };
 $('#copy').onclick = async () => {

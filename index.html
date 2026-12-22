@@ -31,14 +31,14 @@
 <div class="wrap intro">
 <div class="copy">
 <div class="eyebrow"><span class="light"></span> Taller de impresión 3D</div>
-<h1>Tu mundo,<br><em>en 3D.</em></h1>
-<p>Llaveros, figuras y accesorios personalizados. <br>Elige un diseño o cuéntame tu idea y la imprimo por encargo.</p>
+<h1>Tu idea,<br><em>capa a capa.</em></h1>
+<p>Imprimo en 3D tus llaveros, figuras y accesorios gamer. Elige una pieza o propón un diseño propio.</p>
 <div class="actions"><a class="primary" href="#catalogo">Ver catálogo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="secondary" data-order><svg aria-hidden="true"><use href="#i-chat"/></svg> Cotizar mi idea</button></div>
 </div>
 <div class="stage">
-<div class="floor"></div><div class="beam"></div>
-<div class="orbit"><div></div></div>
-<div class="float"><img src="logo en png.png" width="500" height="500" alt="Logo geométrico de MJOO 3D"></div>
+<div class="halo" aria-hidden="true"></div>
+<div class="float"><div class="tilt"><div class="gem"><img src="logo en png.png" width="500" height="500" alt="Logo geométrico de MJOO 3D"></div></div></div>
+<span class="hint" aria-hidden="true">Mueve el cursor</span>
 <button id="motion" aria-label="Pausar animaciones"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
 </div>
 <a class="scroll" href="#catalogo"><svg aria-hidden="true"><use href="#i-down"/></svg> Explorar</a>
@@ -118,22 +118,29 @@
 <section class="wrap block" id="pedidos"><div class="eyebrow slash">Cómo pedir</div><h2>De tu idea a la impresión</h2>
 <ol><li><h3>Elige tu pieza</h3><p>Parte del catálogo o describe un diseño propio. Añade colores, medidas y cantidad.</p></li>
 <li><h3>Escríbeme por Instagram</h3><p>Copia tu solicitud, pégala en el chat y adjunta tus fotos, bocetos o enlaces de referencia.</p></li>
-<li><h3>Confirma el encargo</h3><p>Revisamos el diseño, la cotización, el plazo y la entrega antes de imprimir.</p></li></ol><button class="primary" data-order><svg aria-hidden="true"><use href="#i-chat"/></svg> Pedir por encargo</button></section>
+<li><h3>Confirma el encargo</h3><p>Revisamos el diseño, la cotización, el plazo y la entrega antes de imprimir.</p></li></ol><button class="primary" data-order><svg aria-hidden="true"><use href="#i-chat"/></svg> Pedir por encargo</button>
+<div class="channels"><a href="https://ig.me/m/marlon_gamedev" target="_blank" rel="noopener noreferrer">Mensaje en Instagram ↗</a><button disabled>WhatsApp <span>Próximamente</span></button></div></section>
 </main>
-<footer><div class="wrap bar"><strong>MJOO 3D · Bogotá, Colombia</strong><a href="https://marlonjared.github.io/web/acerca-de.html">Marlon Jared Ospina Ochoa <svg aria-hidden="true"><use href="#i-go"/></svg></a><a href="https://www.instagram.com/marlon_gamedev/">Instagram</a><a href="https://x.com/Marlon_GameDev">X</a></div></footer>
+<footer><div class="wrap bar"><strong>MJOO 3D · Bogotá, Colombia</strong><a target="_blank" rel="noopener noreferrer" href="https://marlonjared.github.io/web/acerca-de.html">Marlon Jared Ospina Ochoa <svg aria-hidden="true"><use href="#i-go"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/marlon_gamedev/">Instagram</a><a target="_blank" rel="noopener noreferrer" href="https://x.com/Marlon_GameDev">X</a></div></footer>
 <dialog aria-labelledby="title">
 <button id="close" aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-<div class="eyebrow slash">MJOO 3D</div><h2 id="title">Cotiza tu idea</h2>
+<div class="eyebrow slash">Por encargo</div><h2 id="title">Cuéntame tu idea</h2>
 <form>
-<label>Pieza o tema<input name="piece" required maxlength="100" placeholder="Ej. Llavero articulado"></label>
-<label>Cantidad<input type="number" name="qty" min="1" required value="1"></label>
-<label>Detalles (opcional)<textarea name="notes" rows="3" maxlength="900" placeholder="Medidas, colores, ciudad o enlace al modelo…"></textarea></label>
-<button class="primary">Preparar mensaje <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+<div class="field">
+<label for="piece">Pieza o tema</label>
+<div class="combo"><input id="piece" name="piece" type="text" required maxlength="120" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ideas" placeholder="Ej. Llavero de Pokémon">
+<button id="toggle" type="button" aria-label="Ver sugerencias" tabindex="-1"><svg aria-hidden="true"><use href="#i-down"/></svg></button></div>
+<div id="ideas" role="listbox" aria-label="Sugerencias" hidden></div>
+</div>
+<div class="quantity"><label for="qty">Cantidad</label><div><button type="button" id="minus" aria-label="Quitar una unidad">−</button><input id="qty" type="number" name="qty" min="1" required value="1" inputmode="numeric"><button type="button" id="plus" aria-label="Añadir una unidad">+</button></div></div>
+<label>Detalles <span>(opcional)</span><textarea name="notes" rows="3" maxlength="900" placeholder="Ej. En azul, de 8 cm, para entregar en Bogotá."></textarea></label>
+<button class="primary">Revisar mensaje <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
 </form>
-<div id="ready" hidden><p>Copia el texto y envíamelo por mensaje directo a <strong>@marlon_gamedev</strong>. Puedes adjuntar tus referencias en el chat.</p>
+<div id="ready" hidden><p>Revisa tu mensaje, cópialo y pégalo en el chat de <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/marlon_gamedev/">@marlon_gamedev ↗</a>. Allí puedes adjuntar fotos.</p>
 <textarea id="message" rows="6" aria-label="Mensaje para Instagram"></textarea>
-<div class="actions"><button id="copy" class="secondary">Copiar</button><a class="primary" target="_blank" rel="noopener" href="https://www.instagram.com/marlon_gamedev/">Abrir Instagram <svg aria-hidden="true"><use href="#i-go"/></svg></a></div>
+<div class="actions"><button id="copy" class="secondary">1. Copiar</button><a class="primary" target="_blank" rel="noopener noreferrer" href="https://ig.me/m/marlon_gamedev">2. Abrir Instagram <svg aria-hidden="true"><use href="#i-go"/></svg></a></div>
 <div role="status"></div><button id="edit">Editar encargo</button></div>
+<div class="channel-note">Instagram <span>·</span> <button class="whatsapp" disabled>WhatsApp próximamente</button></div>
 </dialog>
 </body></html>
 
