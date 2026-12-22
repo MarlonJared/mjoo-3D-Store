@@ -37,7 +37,7 @@ for(let n=0; n<(touch.matches?18:35); n++){
   const size = 1 + Math.random()*2.4;
   Object.assign(star.style, {
     left: Math.random()*100+'%', top: Math.random()*110+'%',
-    color: n%3 ? '#87d4ff' : '#ffc568', height:size+'px', width:size+'px',
+    color: n%3 ? '#6386ca' : '#db9149', height:size+'px', width:size+'px',
     animationDelay: -Math.random()*15+'s', animationDuration:5+Math.random()*7+'s'
   });
   $('.stars').append(star);
@@ -179,40 +179,30 @@ form.onsubmit = event => {
   form.hidden = true;
   ready.hidden = false;
   dialog.scrollTop = 0;
-  resetCopy();
-  $('#copy').focus();
+  prepareOrder(message.value);
+  $('#openChat').focus();
 };
-const copy = $('#copy'), chat = $('#openChat'), statusLine = $('[role=status]');
-function resetCopy(){
-  copy.hidden=false;
-  chat.hidden=true;
-  statusLine.textContent='';
-}
-copy.onclick = async () => {
-  const text=message.value;
-  if(!text.trim()){statusLine.textContent='Escribe un mensaje antes de copiar.';return}
-  statusLine.textContent='Copiando…';
-  let copied=false;
+const statusLine = $('[role=status]'), share = $('#share');
+async function prepareOrder(text){
+  share.hidden = !navigator.share || (navigator.canShare && !navigator.canShare({text}));
+  statusLine.textContent='Preparando el pedido…';
   try{
     await navigator.clipboard.writeText(text);
-    copied=true;
+    if(message.value!==text || ready.hidden)return;
+    statusLine.textContent=touch.matches?'Pedido listo. En Instagram, mantén pulsado el campo de mensaje y toca Pegar.':'Pedido listo. En Instagram, pega el mensaje con Ctrl + V o ⌘ + V.';
   }catch{
+    if(message.value!==text || ready.hidden)return;
     message.focus();
     message.select();
-    try{copied=document.execCommand('copy')}catch{}
+    statusLine.textContent=share.hidden?'El navegador bloqueó el portapapeles. Usa Copiar sobre el texto seleccionado y pégalo en Instagram.':'Usa Compartir pedido y elige Instagram si está disponible. El navegador bloqueó el portapapeles.';
   }
-  if(message.value!==text)return;
-  if(!copied){
-    statusLine.textContent='Copia el texto seleccionado manualmente antes de abrir el chat.';
-  }else{
-    copy.hidden=true;
-    statusLine.textContent=touch.matches?'¡Copiado! Mantén pulsado el campo de Instagram y elige Pegar.':'¡Copiado! Pega el pedido en Instagram con Ctrl + V o ⌘ + V.';
+}
+share.onclick=async()=>{
+  try{await navigator.share({text:message.value})}
+  catch(error){
+    if(error.name!=='AbortError')statusLine.textContent='No se pudo compartir. Abre Instagram y pega el pedido desde el portapapeles si está disponible.';
   }
-  chat.hidden=false;
-  if(copied)chat.focus();
 };
-message.oninput=resetCopy;
-chat.onclick=()=>{copy.hidden=false};
 const rail = $('.themes');
 const [prev,next] = all('.controls button');
 function railState(){
@@ -227,9 +217,3 @@ next.onclick = () => slide(1);
 rail.onscroll = railState;
 new ResizeObserver(railState).observe(rail);
 railState();
-
-// Las fuentes de sistema varían de ancho entre Android, iOS y Windows.
-const titleHero = $('h1');
-new ResizeObserver(()=>{
-  titleHero.style.setProperty('--fit',Math.min(1,titleHero.clientWidth/titleHero.scrollWidth));
-}).observe(titleHero);
