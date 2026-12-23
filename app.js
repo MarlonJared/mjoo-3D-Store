@@ -79,7 +79,7 @@ function days([min,max=min],business){
 function specs(container,p){
   container.replaceChildren();
   if(!p)return;
-  const {medidas,elaboracion,envio,habiles,zona}={...plazos,...fichas[p.id]};
+  const {medidas,elaboracion,envio,habiles,zona}=fichaProducto(p);
   const list=document.createElement('dl');
   list.className='specs';
   const row=(label,value)=>{
@@ -89,7 +89,7 @@ function specs(container,p){
     list.append(dt,dd);
   };
   row('Dimensiones',medidas?medidas.join(' × ')+' cm (largo × ancho × alto)':'Por confirmar según el tamaño');
-  row('Elaboración',elaboracion?days(elaboracion,habiles):'Según diseño y cantidad');
+  row('Elaboración estimada',elaboracion?days(elaboracion,habiles):'Según diseño y cantidad');
   row('Envío'+(zona?' a '+zona:''),envio?days(envio,habiles):'Según destino');
   if(elaboracion && envio){
     const total=[0,1].map(i=>(elaboracion[i]??elaboracion[0])+(envio[i]??envio[0]));
@@ -97,7 +97,7 @@ function specs(container,p){
   }
   const note=document.createElement('p');
   note.className='estimate';
-  note.textContent=elaboracion||envio?'Plazos orientativos desde la confirmación. Pueden variar por cantidad y personalización.':'Te confirmamos las medidas y el plazo en días al cotizar.';
+  note.textContent='Contamos desde la confirmación del pedido, de lunes a viernes, sin festivos. El plazo puede variar según la cantidad y la personalización.';
   container.append(list,note);
 }
 function inspectPiece(p){
