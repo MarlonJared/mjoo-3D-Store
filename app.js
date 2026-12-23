@@ -115,7 +115,7 @@ function inspectPiece(p){
   };
   show(0);
   $('#modelName').textContent=p.title;
-  $('#origin').textContent=(p.files.length?'Material de MJOO 3D':'Imagen de referencia')+' · #'+p.id;
+  $('#origin').textContent=(p.files.length?'Material de Marlon Craft':'Imagen de referencia')+' · #'+p.id;
   $('#credit').hidden=!p.url;
   $('#credit').textContent='Diseño de '+p.author+' en MakerWorld ↗';
   if(p.url)$('#credit').href=p.url;
@@ -138,7 +138,7 @@ function makeProduct(p){
   if(p.files[0]?.type==='video')cover.classList.add('clip');
   card.querySelector('small').textContent=[card.dataset.group,p.themes[0]].filter(Boolean).join(' · ');
   card.querySelector('h3').textContent=p.title;
-  card.querySelector('.buy span').textContent=p.files.length?'MJOO 3D':'Referencia';
+  card.querySelector('.buy span').textContent=p.files.length?'Marlon Craft':'Referencia';
   const ask=card.querySelector('.buy button');
   ask.setAttribute('aria-label','Consultar '+p.title);
   ask.onclick=()=>openOrder(orderLabel(p));
@@ -355,7 +355,7 @@ form.onsubmit = event => {
     size.value.trim() && 'Medidas en cm: '+size.value.trim(),
     engraving.value.trim() && 'Texto: '+engraving.value.trim()
   ]:[];
-  message.value = ['¡Hola, Marlon! Quisiera cotizar un encargo en MJOO 3D.',
+  message.value = ['¡Hola, Marlon! Quisiera cotizar un encargo en Marlon Craft.',
     'Pieza: '+product,
     'Cantidad: '+qty.value,...preferences,
     city.value.trim() && 'Entrega en '+city.value.trim(),notes.value.trim(),

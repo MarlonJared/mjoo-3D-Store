@@ -224,9 +224,9 @@ form .primary{margin-top:14px;width:100%}
 #audioError{position:fixed;top:80px;right:4vw;z-index:6;padding:14px;width:min(320px,92vw);background:white;box-shadow:var(--shadow);border-radius:14px}
 .brand span{display:flex;perspective:260px;transform:none;overflow:hidden;transition:visibility .35s,opacity .3s}
 .brand i{display:block;font-style:normal;transform:translateX(-30px) rotateY(85deg);opacity:0;transform-origin:left;transition:transform .28s ease-in,opacity .18s}
-.brand i:nth-last-child(-n+2){color:var(--blue)}
-.brand i:nth-child(5){margin-left:5px}
-.brand:is(:hover,:focus-visible) i{transform:none;opacity:1;transition:.42s cubic-bezier(.15,.84,.22,1.18) calc(var(--n)*45ms)}
+.brand i:nth-last-child(-n+5){color:var(--blue)}
+.brand i:nth-child(7){margin-left:5px}
+.brand:is(:hover,:focus-visible) i{transform:none;opacity:1;transition:.42s cubic-bezier(.15,.84,.22,1.18) calc(var(--n)*24ms)}
 .stars i{box-shadow:0 0 6px currentColor}
 .stars i:nth-child(3n){border-radius:1px}
 #colecciones,#categorias{scroll-margin-top:16px}
@@ -325,7 +325,7 @@ article[data-group] button:is(:hover,:focus-visible){color:var(--accent)}
   #colecciones .row{gap:6px}
   #colecciones h2{font-size:24px}
 }
-@media(max-width:420px){
+@media(max-width:490px){
   .brand span{left:-4px;top:100%;padding:6px 10px;background:white;border-radius:8px;box-shadow:var(--shadow)}
 }
 @media(prefers-reduced-motion:reduce){
