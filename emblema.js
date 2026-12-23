@@ -132,7 +132,8 @@
   split.onclick=()=>{
     opening=false;
     exploded=!exploded;
-    split.textContent=exploded?'Ensamblar':'Desarmar';
+    split.setAttribute('aria-pressed',String(exploded));
+    split.firstChild.data=t(exploded?'Ensamblar':'Desarmar');
     wake();
   };
   canvas.onpointerdown=e=>{

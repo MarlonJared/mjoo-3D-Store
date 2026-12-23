@@ -18,3 +18,7 @@ Abre `index.html` en un navegador. El sitio usa HTML, CSS y JavaScript sin depen
 El botón de música reproduce y pausa `assets/origami.mp3` con el reproductor nativo del navegador. La pista está en bucle y se solicita al pulsar el botón.
 
 [Origami de Scott Buckley](https://www.scottbuckley.com.au/library/origami/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Mezcla original sin modificaciones. El reproductor inicia al 15 % de volumen.
+
+## Idioma y apariencia
+
+La tienda usa español o inglés según el idioma del navegador, con español como alternativa. El tema sigue al sistema hasta que el visitante elija uno. La selección manual se guarda en el navegador. En idiomas.js, englishTitles permite indicar el título inglés por ID si el título original está en otro idioma. Añade las nuevas etiquetas de filtros al diccionario translations.

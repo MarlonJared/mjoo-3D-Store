@@ -12,11 +12,19 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=craft-4">
-<script defer src="catalogo.js?v=craft-4"></script>
+<script>
+try {
+  const mode=localStorage.getItem('craft-theme');
+  if(mode==='dark'||mode==='light')document.documentElement.dataset.theme=mode;
+} catch {}
+if(!document.documentElement.dataset.theme)document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+</script>
+<link rel="stylesheet" href="style.css?v=prefs-1">
+<script defer src="catalogo.js?v=prefs-1"></script>
 <script defer src="medios.js"></script>
-<script defer src="app.js?v=craft-4"></script>
-<script defer src="emblema.js"></script>
+<script defer src="idiomas.js?v=prefs-1"></script>
+<script defer src="app.js?v=prefs-1"></script>
+<script defer src="emblema.js?v=prefs-1"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","serviceType":"Impresión 3D personalizada","provider":{"@type":"Organization","name":"Marlon Craft","telephone":"+573337570300","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://www.instagram.com/marlon_gamedev/","https://x.com/Marlon_GameDev"]}}
 </script>
@@ -26,7 +34,11 @@
 <header><div class="wrap bar">
 <a href="#inicio" class="brand" aria-label="Marlon Craft · Inicio"><img src="assets/logo.png" alt="" width="56" height="56"><span aria-hidden="true"><i style="--n:0">M</i><i style="--n:1">a</i><i style="--n:2">r</i><i style="--n:3">l</i><i style="--n:4">o</i><i style="--n:5">n</i> <i style="--n:7">C</i><i style="--n:8">r</i><i style="--n:9">a</i><i style="--n:10">f</i><i style="--n:11">t</i></span></a>
 <nav id="nav"><a href="#inicio" class="current">Inicio</a><a href="#colecciones">Universos</a><a href="#categorias">Catálogo</a><a href="#pedidos">Cómo pedir</a></nav>
+<div class="preferences">
+<label class="language"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="langCode">ES</span><select id="language" aria-label="Idioma"><option lang="es" value="es">Español</option><option lang="en" value="en">English</option></select></label>
+<button id="colorMode" aria-label="Activar modo oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button>
 <button id="music" aria-pressed="false" aria-controls="soundtrack" aria-label="Música de fondo · Origami de Scott Buckley" title="Reproducir Origami · Scott Buckley"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg></button>
+</div>
 <button class="contact" data-order>Hacer un pedido <svg aria-hidden="true"><use href="#i-go"/></svg></button>
 <button id="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </div></header>
