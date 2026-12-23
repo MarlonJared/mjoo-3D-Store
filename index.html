@@ -11,8 +11,10 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=studio-6">
-<script defer src="app.js?v=studio-6"></script>
+<link rel="stylesheet" href="style.css?v=catalogo-1">
+<script defer src="catalogo.js"></script>
+<script defer src="medios.js"></script>
+<script defer src="app.js?v=catalogo-1"></script>
 <script defer src="emblema.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","serviceType":"Impresión 3D personalizada","provider":{"@type":"Organization","name":"MJOO 3D","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://www.instagram.com/marlon_gamedev/","https://x.com/Marlon_GameDev"]}}
@@ -22,7 +24,7 @@
 <svg hidden xmlns="http://www.w3.org/2000/svg"><symbol id="i-key" viewBox="0 0 24 24"><path d="M14 14a6 6 0 1 0-4-4L2 18v4h4v-3h3v-3h3z M16 7h.1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-3 3 M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l3-3"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M3 4h6a3 3 0 1 1 6 0h5v6a3 3 0 1 0 0 6v5h-6a3 3 0 1 0-6 0H3v-6a3 3 0 1 0 0-6z"/></symbol><symbol id="i-click" viewBox="0 0 24 24"><path d="M8 10a4 4 0 1 1 5 0 M5 13a8 8 0 1 1 11 0 M10 16V7a1.5 1.5 0 0 1 3 0v6l6 2v4l-2 3h-7l-5-6q0-3 5 0"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 9q3 3 0 6 M9 6q5 6 0 12 M13 4q7 8 0 16 M17 2q9 10 0 20"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5v11l-10 5-10-5z M2 7l10 5 10-5 M12 12v11 M7 5l10 5"/></symbol><symbol id="i-game" viewBox="0 0 24 24"><path d="M7 6h10q4 0 5 10t-6-1H8Q1 26 2 16T7 6z M8 9v4m-2-2h4m5 1h.1m2-2h.1"/></symbol><symbol id="i-pc" viewBox="0 0 24 24"><path d="M2 3h20v14H2z M12 17v4m-5 0h10"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-13 8l-6 2 2-6A9 9 0 1 1 21 11z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol></svg>
 <header><div class="wrap bar">
 <a href="#inicio" class="brand" aria-label="MJOO 3D · Inicio"><img src="assets/logo.png" alt="" width="56" height="56"><span aria-hidden="true"><i style="--n:0">M</i><i style="--n:1">J</i><i style="--n:2">O</i><i style="--n:3">O</i><i style="--n:4">3</i><i style="--n:5">D</i></span></a>
-<nav id="nav"><a href="#inicio" class="current">Inicio</a><a href="#colecciones">Universos</a><a href="#categorias">Categorías</a><a href="#pedidos">Cómo pedir</a></nav>
+<nav id="nav"><a href="#inicio" class="current">Inicio</a><a href="#colecciones">Universos</a><a href="#categorias">Catálogo</a><a href="#pedidos">Cómo pedir</a></nav>
 <button id="music" aria-pressed="false" aria-controls="soundtrack" aria-label="Música de fondo · Origami de Scott Buckley" title="Reproducir Origami · Scott Buckley"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg></button>
 <button class="contact" data-order>Hacer un pedido <svg aria-hidden="true"><use href="#i-go"/></svg></button>
 <button id="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -53,77 +55,27 @@
 <div id="colecciones">
 <div class="eyebrow slash">Catálogo</div>
 <div class="row"><h2>Elige tu universo</h2><div class="controls"><button aria-label="Temas anteriores"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><button aria-label="Temas siguientes"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
-<div class="find"><label for="searchTheme">Buscar universo</label><input type="search" id="searchTheme" maxlength="80" placeholder="Buscar un universo…" autocomplete="off"></div>
-<div class="themes"><button aria-pressed="false">Harry Potter</button><button aria-pressed="false">Minecraft</button><button aria-pressed="false">Pokémon</button><button aria-pressed="false">Marvel</button><button aria-pressed="false">LEGO</button><button aria-pressed="false">Halo</button><button aria-pressed="false">Animalitos</button><button aria-pressed="false">League of Legends</button><button aria-pressed="false">Nintendo</button><button aria-pressed="false">Mario Bros</button><button aria-pressed="false">One Piece</button><button aria-pressed="false">Hora de Aventura</button><button aria-pressed="false">Star Wars</button><button aria-pressed="false">Batman</button><button aria-pressed="false">Riot Games</button><button aria-pressed="false">Valorant</button><button aria-pressed="false">TFT</button><button aria-pressed="false">Runaterra</button><button aria-pressed="false">Supercell</button><button aria-pressed="false">Clash Royale</button><button aria-pressed="false">Clash of Clans</button><button aria-pressed="false">Hay Day</button><button aria-pressed="false">Sonic</button><button aria-pressed="false">Fortnite</button></div>
-<p id="noTheme" hidden>No hay coincidencias. <button data-order>Consultar otro universo</button></p>
+<div class="find"><label for="searchTheme">Buscar pieza o universo</label><input type="search" id="searchTheme" maxlength="80" placeholder="Buscar pieza, universo o referencia…" autocomplete="off"></div>
+<div class="themes"><button aria-pressed="false">Harry Potter</button><button aria-pressed="false">Minecraft</button><button aria-pressed="false">Pokémon</button><button aria-pressed="false">Marvel</button><button aria-pressed="false">LEGO</button><button aria-pressed="false">Halo</button><button aria-pressed="false">Animalitos</button><button aria-pressed="false">League of Legends</button><button aria-pressed="false">Nintendo</button><button aria-pressed="false">Mario Bros</button><button aria-pressed="false">One Piece</button><button aria-pressed="false">Hora de Aventura</button><button aria-pressed="false">Star Wars</button><button aria-pressed="false">Batman</button><button aria-pressed="false">Riot Games</button><button aria-pressed="false">Valorant</button><button aria-pressed="false">TFT</button><button aria-pressed="false">Runaterra</button><button aria-pressed="false">Supercell</button><button aria-pressed="false">Clash Royale</button><button aria-pressed="false">Clash of Clans</button><button aria-pressed="false">Hay Day</button><button aria-pressed="false">Sonic</button><button aria-pressed="false">Fortnite</button><button aria-pressed="false">Navidad</button></div>
+
 </div>
 <div id="activeTheme" hidden><button id="removeTheme" aria-label="Quitar filtro de universo"></button><button data-order>Consultar este diseño ↗</button></div>
-<div class="row" id="categorias"><h2>Explora por categoría</h2><span class="count" aria-live="polite">10 categorías</span></div>
+<div class="row" id="categorias"><h2>Catálogo 3D</h2><span class="count" aria-live="polite"></span></div>
 <div class="filters" aria-label="Filtrar categorías"><button aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg>Todo</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-key"/></svg>Llaveros</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-puzzle"/></svg>Interactivos</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-wifi"/></svg>Tecnología</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-home"/></svg>Hogar</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-game"/></svg>Gaming</button></div>
-<div id="noResults" hidden>Sin coincidencias para estos filtros. <button id="clearFilters">Ver todo</button></div>
-<div class="cards">
-<article data-group="Llaveros" id="cat-1">
-<div class="media"></div>
-<div class="top"><svg aria-hidden="true"><use href="#i-key"/></svg><small>/01</small></div>
-<h3><button data-order="Llaveros">Llaveros <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
-<p>Un nombre, un símbolo o un diseño para llevar contigo.</p>
+<div id="noResults" hidden>Sin piezas para esta búsqueda. <button id="clearFilters">Ver todo</button><button data-order>Consultar un diseño</button></div>
+<div id="products"></div>
+<div class="more"><button class="secondary" id="more">Ver más piezas ↓</button></div>
+<p class="custom">¿Tienes otra idea? <button data-order>Solicita un diseño personalizado ↗</button></p>
+</section>
+<template id="product">
+<article class="product">
+<button class="cover" aria-haspopup="dialog"></button>
+<div class="details">
+<small></small><h3></h3>
+<div class="buy"><span></span><button>Consultar <svg aria-hidden="true"><use href="#i-go"/></svg></button></div>
+</div>
 </article>
-<article data-group="Llaveros" id="cat-2">
-<div class="media"></div>
-<div class="top"><svg aria-hidden="true"><use href="#i-link"/></svg><small>/02</small></div>
-<h3><button data-order="Llaveros articulados">Llaveros articulados <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
-<p>Miniaturas con partes móviles para tus llaves o mochila.</p>
-</article>
-<article data-group="Interactivos" id="cat-3">
-<div class="media"></div>
-<div class="top"><svg aria-hidden="true"><use href="#i-puzzle"/></svg><small>/03</small></div>
-<h3><button data-order="Antiestrés y didácticos">Antiestrés y didácticos <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
-<p>Piezas para girar, encajar y explorar con las manos.</p>
-</article>
-<article data-group="Interactivos" id="cat-4">
-<div class="media"></div>
-<div class="top"><svg aria-hidden="true"><use href="#i-click"/></svg><small>/04</small></div>
-<h3><button data-order="Clickers">Clickers <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
-<p>Botones táctiles con el diseño que elijas.</p>
-</article>
-<article data-group="Tecnología" id="cat-5">
-<div class="media"></div>
-<div class="top"><svg aria-hidden="true"><use href="#i-wifi"/></svg><small>/05</small></div>
-<h3><button data-order="Impresiones con NFC">Impresiones con NFC <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
-<p>Comparte tu perfil, portafolio o menú con un toque.</p>
-</article>
-<article data-group="Hogar" id="cat-6">
-<div class="media"></div>
-<div class="top"><svg aria-hidden="true"><use href="#i-home"/></svg><small>/06</small></div>
-<h3><button data-order="Decoración de hogar">Decoración de hogar <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
-<p>Figuras, adornos y detalles a medida para tus espacios.</p>
-</article>
-<article data-group="Hogar" id="cat-7">
-<div class="media"></div>
-<div class="top"><svg aria-hidden="true"><use href="#i-box"/></svg><small>/07</small></div>
-<h3><button data-order="Contenedores">Contenedores <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
-<p>Organizadores para el escritorio, juegos y accesorios.</p>
-</article>
-<article data-group="Gaming" id="cat-8">
-<div class="media"></div>
-<div class="top"><svg aria-hidden="true"><use href="#i-game"/></svg><small>/08</small></div>
-<h3><button data-order="Geek y gamer">Geek y gamer <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
-<p>Figuras y accesorios inspirados en tus universos favoritos.</p>
-</article>
-<article data-group="Gaming" id="cat-9">
-<div class="media"></div>
-<div class="top"><svg aria-hidden="true"><use href="#i-game"/></svg><small>/09</small></div>
-<h3><button data-order="Accesorios para consolas">Accesorios para consolas <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
-<p>Soportes para mandos y accesorios de Nintendo, Xbox y PlayStation.</p>
-</article>
-<article data-group="Gaming" id="cat-10">
-<div class="media"></div>
-<div class="top"><svg aria-hidden="true"><use href="#i-pc"/></svg><small>/10</small></div>
-<h3><button data-order="Decoración para PC">Decoración para PC <svg aria-hidden="true"><use href="#i-go"/></svg></button></h3>
-<p>Detalles a medida para la carcasa de tu PC. Cuéntame qué modelo tienes.</p>
-</article>
-</div></section>
-
+</template>
 <section class="wrap block" id="pedidos"><div class="eyebrow slash">Cómo pedir</div><h2>De tu idea a la impresión</h2>
 <ol><li><h3>Elige tu pieza</h3><p>Parte del catálogo o describe un diseño propio. Añade colores, medidas y cantidad.</p></li>
 <li><h3>Escríbeme por Instagram</h3><p>Comparte el pedido con @marlon_gamedev y adjunta tus fotos o bocetos en el chat.</p></li>
@@ -139,7 +91,7 @@
 <form>
 <div class="field">
 <label for="piece">Pieza o tema</label>
-<div class="combo"><input id="piece" name="piece" type="text" required maxlength="120" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ideas" placeholder="Ej. Llavero de Pokémon">
+<div class="combo"><input id="piece" name="piece" type="text" required maxlength="300" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ideas" placeholder="Ej. Llavero de Pokémon">
 <button id="toggle" type="button" aria-label="Ver sugerencias" tabindex="-1"><svg aria-hidden="true"><use href="#i-down"/></svg></button></div>
 <div id="ideas" role="listbox" aria-label="Sugerencias" hidden></div>
 </div>
@@ -155,6 +107,14 @@
 <button id="share" class="secondary" hidden>Compartir pedido</button></div>
 <button id="edit">Editar encargo</button></div>
 <div class="channel-note">Instagram <span>·</span> <button class="whatsapp" disabled>WhatsApp próximamente</button></div>
+</dialog>
+<dialog id="preview" aria-labelledby="modelName">
+<button id="dismiss" aria-label="Cerrar vista">×</button>
+<div id="viewer"></div>
+<div id="paging"><button aria-label="Anterior">‹</button><span></span><button aria-label="Siguiente">›</button></div>
+<h2 id="modelName"></h2>
+<p id="origin"></p><a id="credit" target="_blank" rel="noopener noreferrer"></a>
+<button class="primary" id="quote">Consultar esta pieza ↗</button>
 </dialog>
 </body></html>
 

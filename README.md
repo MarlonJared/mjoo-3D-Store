@@ -8,13 +8,12 @@ Abre `index.html` en un navegador. El sitio usa HTML, CSS y JavaScript sin depen
 
 ## Actualizar el catálogo
 
-- Edita las categorías y colecciones en `index.html`.
-- Guarda las fotos y videos de producto en `assets/` y asócialos con cada categoría en `medios`, al inicio de `app.js`.
-- Conserva las rutas relativas para que los recursos funcionen en GitHub Pages.
+- Cada línea de productos en `catalogo.js` contiene un ID único de texto, título, autor, enlace, universos y categorías. Usa los nombres exactos de los filtros en `index.html`. Para un modelo nuevo añade la ficha y su miniatura en `assets/referencias/ID.webp` o su material propio.
+- Guarda fotos y videos en `assets/` o en subcarpetas. Ejemplos válidos para una misma pieza son `2633008-01.jpg`, `2633008-02.mp4` o `2633008/detalle.webp`. También se admite el título original o traducido si es único. Se recomienda WebP y MP4 H.264.
+- Ejecuta `node actualizar.cjs` en la raíz. Revisa los archivos sin asignar que indique la consola y recarga la web. Sube a GitHub el índice `medios.js` junto a los archivos de la tienda. Las referencias de MakerWorld solo aparecen en las fichas sin material propio. Revisa los permisos de uso de cada diseño e imagen.
+- El sitio muestra 24 piezas por tanda. Las que tienen material propio salen primero. La carpeta local de organización está excluida de Git.
 
-## Universos y música
-
-En cada artículo del catálogo, el atributo `data-universos="Halo|Minecraft"` permite limitar sus temas. Sin ese atributo se puede consultar cualquier personalización.
+## Música
 
 El botón de música reproduce y pausa `assets/origami.mp3` con el reproductor nativo del navegador. La pista está en bucle y se solicita al pulsar el botón.
 

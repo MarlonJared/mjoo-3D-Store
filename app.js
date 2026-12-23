@@ -1,26 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 
-// Cada clave corresponde al id de una categoría en index.html.
-// Ejemplo de formato: "cat-1": {src:"assets/llavero.webp", alt:"Llavero personalizado"}
-const medios = {};
-for (const [id, item] of Object.entries(medios)) {
-  const video = /\.(mp4|webm)$/i.test(item.src);
-  const media = document.createElement(video ? 'video' : 'img');
-  if (video) {
-    media.controls = true;
-    media.playsInline = true;
-    media.preload = 'none';
-    media.setAttribute('aria-label',item.alt);
-    if(item.poster) media.poster = item.poster;
-  } else {
-    media.alt = item.alt;
-    media.loading = 'lazy';
-  }
-  media.src = item.src;
-  $('#'+id+' .media').append(media);
-}
-
+const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const motion = $('#motion');
 function setPause(paused) {
   $('.hero').classList.toggle('paused', paused);
@@ -65,54 +46,121 @@ const themes = all('.themes button');
 const rail = $('.themes');
 const searchTheme = $('#searchTheme');
 let selectedTheme = '', selectedGroup = 'Todo';
-const labels = new Map(all('article button').map(b=>[b,b.dataset.order]));
+const catalog = productos.map(p=>({
+  ...p, files:window.mediosPropios[p.id] || [],
+  search:normalize([p.id,p.title,p.original,...p.themes,...p.groups].join(' '))
+})).sort((a,b)=>Number(!!b.files.length)-Number(!!a.files.length));
+const orderLabel = p => p.title+' · #'+p.id;
+const preview = $('#preview');
+const grid = $('#products');
+let results = [], shown = 0;
 
-// Una ficha con data-universos="Halo|Minecraft" solo aparece para esos temas.
-// Las categorías generales admiten consultas de personalización.
-function renderCatalog(){
-  let total = 0;
-  for(const card of all('.cards article')){
-    const matchesGroup = selectedGroup==='Todo' || card.dataset.group===selectedGroup;
-    const tags = card.dataset.universos?.split('|').map(x=>x.trim());
-    const matchesTheme = !selectedTheme || !tags || tags.includes(selectedTheme);
-    card.hidden = !(matchesGroup && matchesTheme);
-    if(!card.hidden) total++;
-    const action=card.querySelector('button[data-order]');
-    const label=labels.get(action);
-    action.dataset.order = selectedTheme ? label+' · '+selectedTheme : label;
-    action.firstChild.textContent=action.dataset.order+' ';
+function mediaFor(p, index, expanded){
+  const file=p.files[index];
+  const video=file?.type==='video';
+  const el=document.createElement(video?'video':'img');
+  if(video){
+    el.playsInline=true;
+    el.controls=expanded;
+    el.preload='metadata';
+    el.setAttribute('aria-label',p.title);
+  }else{
+    el.alt=p.title;
+    el.loading=expanded?'eager':'lazy';
+    el.decoding='async';
   }
-  $('.count').textContent = total + (total===1 ? ' categoría' : ' categorías');
-  $('#activeTheme').hidden = !selectedTheme;
-  $('#removeTheme').textContent = selectedTheme+'  ×';
+  el.src=file?.url || 'assets/referencias/'+p.id+'.webp';
+  return el;
+}
+function inspectPiece(p){
+  let index=0;
+  const pager=$('#paging');
+  function show(step){
+    index=(index+step+p.files.length)%(p.files.length||1);
+    $('#viewer').replaceChildren(mediaFor(p,index,true));
+    pager.hidden=p.files.length<2;
+    pager.querySelector('span').textContent=(index+1)+' / '+p.files.length;
+  }
+  pager.firstElementChild.onclick=()=>show(-1);
+  pager.lastElementChild.onclick=()=>show(1);
+  preview.onkeydown=e=>{
+    if(!pager.hidden && e.target.tagName!=='VIDEO'){
+      if(e.key==='ArrowRight')show(1);
+      if(e.key==='ArrowLeft')show(-1);
+    }
+  };
+  show(0);
+  $('#modelName').textContent=p.title;
+  $('#origin').textContent=(p.files.length?'Material de MJOO 3D':'Imagen de referencia')+' · #'+p.id;
+  $('#credit').hidden=!p.url;
+  $('#credit').textContent='Diseño de '+p.author+' en MakerWorld ↗';
+  if(p.url)$('#credit').href=p.url;
+  $('#quote').onclick=()=>{preview.close();openOrder(orderLabel(p))};
+  preview.showModal();
+  preview.scrollTop=0;
+}
+$('#dismiss').onclick=()=>preview.close();
+preview.onclose=()=>$('#viewer').replaceChildren();
+
+function makeProduct(p){
+  const card=$('#product').content.firstElementChild.cloneNode(true);
+  const cover=card.querySelector('.cover');
+  card.dataset.group=selectedGroup==='Todo'?p.groups[0]:selectedGroup;
+  cover.append(mediaFor(p,0,false));
+  cover.setAttribute('aria-label','Ver '+p.title);
+  cover.onclick=()=>inspectPiece(p);
+  if(p.files[0]?.type==='video')cover.classList.add('clip');
+  card.querySelector('small').textContent=[card.dataset.group,p.themes[0]].filter(Boolean).join(' · ');
+  card.querySelector('h3').textContent=p.title;
+  card.querySelector('.buy span').textContent=p.files.length?'MJOO 3D':'Referencia';
+  const ask=card.querySelector('.buy button');
+  ask.setAttribute('aria-label','Consultar '+p.title);
+  ask.onclick=()=>openOrder(orderLabel(p));
+  return card;
+}
+function loadMore(){
+  const batch=results.slice(shown,shown+24);
+  grid.append(...batch.map(makeProduct));
+  shown+=batch.length;
+  $('#more').hidden=shown===results.length;
+  $('.count').textContent=shown+' de '+results.length+' piezas';
+}
+$('#more').onclick=()=>{
+  const first=shown;
+  loadMore();
+  grid.children[first]?.querySelector('.cover').focus({preventScroll:true});
+};
+function renderCatalog(){
+  const query=normalize(searchTheme.value).replace(/^#/,'');
+  const words=query.split(/\s+/);
+  results=catalog.filter(p=>
+    (selectedGroup==='Todo'||p.groups.includes(selectedGroup)) &&
+    (!selectedTheme||p.themes.includes(selectedTheme)) &&
+    words.every(word=>p.search.includes(word))
+  );
+  grid.replaceChildren();
+  shown=0;
+  loadMore();
+  $('#activeTheme').hidden=!selectedTheme;
+  $('#removeTheme').textContent=selectedTheme+'  ×';
   $('#activeTheme [data-order]').dataset.order='Diseño de '+selectedTheme;
   themes.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent.trim()===selectedTheme)));
   filters.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent.trim()===selectedGroup)));
   all('.quick a').forEach(a=>a.classList.toggle('selected',a.dataset.group===selectedGroup));
-  $('#noResults').hidden=!!total;
+  $('#noResults').hidden=!!results.length;
+  $('#noResults [data-order]').dataset.order=[searchTheme.value.trim(),selectedTheme].filter(Boolean).join(' · ');
 }
-function setTheme(theme){
-  selectedTheme = theme;
+themes.forEach(b=>b.onclick=()=>{
+  selectedTheme=b.textContent.trim()===selectedTheme?'':b.textContent.trim();
+  searchTheme.value='';
   renderCatalog();
-}
-themes.forEach(b=>b.onclick=()=>setTheme(b.textContent.trim()===selectedTheme?'':b.textContent.trim()));
-$('#removeTheme').onclick=()=>{setTheme('');searchTheme.value='';searchTheme.oninput();searchTheme.focus()};
-$('#clearFilters').onclick=()=>{selectedGroup='Todo';setTheme('')};
-searchTheme.oninput=()=>{
-  const query = normalize(searchTheme.value);
-  themes.forEach(b=>b.hidden=!normalize(b.textContent).includes(query));
-  $('#noTheme').hidden=themes.some(b=>!b.hidden);
-  $('#noTheme button').dataset.order=searchTheme.value.trim();
-  rail.scrollLeft=0;
-  railState();
+});
+$('#removeTheme').onclick=()=>{selectedTheme='';renderCatalog()};
+$('#clearFilters').onclick=()=>{
+  selectedGroup='Todo';selectedTheme='';searchTheme.value='';renderCatalog();
 };
-searchTheme.onkeydown=e=>{
-  if(e.key==='Enter'){
-    const first=themes.find(b=>!b.hidden);
-    if(first)setTheme(first.textContent.trim());
-    else $('#noTheme button').click();
-  }
-};
+searchTheme.oninput=renderCatalog;
+searchTheme.onkeydown=e=>{if(e.key==='Enter')$('#categorias').scrollIntoView()};
 filters.forEach((button,index)=>{
   button.dataset.effect=['all','key','spin','signal','build','game'][index];
   if(index===3) button.querySelector('svg').outerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9q3 3 0 6"/><path d="M9 6q5 6 0 12"/><path d="M13 4q7 8 0 16"/><path d="M17 2q9 10 0 20"/></svg>';
@@ -127,7 +175,7 @@ filters.forEach((button,index)=>{
   link.dataset.effect=button.dataset.effect;
   link.dataset.group=button.dataset.group=button.textContent.trim();
   link.innerHTML=button.innerHTML;
-  link.onclick=()=>{button.click();};
+  link.onclick=()=>{selectedTheme='';searchTheme.value='';button.click();};
   $('.quick .wrap').append(link);
 });
 renderCatalog();
@@ -166,10 +214,11 @@ const dialog = $('dialog'), form = $('form'), ready = $('#ready'), message = $('
 const {piece, qty, notes} = form.elements;
 const ideas = $('#ideas');
 const options = [
-  ...labels.values(),
+   'Llaveros','Llaveros articulados','Antiestrés y didácticos','Clickers','Impresiones con NFC','Decoración de hogar','Contenedores','Geek y gamer','Accesorios para consolas','Decoración para PC',
+  ...catalog.map(orderLabel),
   ...all('.themes button').map(el=>el.textContent.trim())
 ];
-const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+
 let active = -1;
 function hideIdeas(){
   ideas.hidden = true;
@@ -185,7 +234,7 @@ function choose(value){
 function showIdeas(showAll=false){
   hideIdeas();
   const query = showAll ? '' : normalize(piece.value);
-  const matches = options.filter(text=>normalize(text).includes(query));
+  const matches = options.filter(text=>normalize(text).includes(query)).slice(0,24);
   if(!matches.length) return;
   ideas.replaceChildren();
   matches.forEach((text,i)=>{
@@ -239,18 +288,19 @@ function edit(){
   ready.hidden = true;
   $('[role=status]').textContent = '';
 }
-all('[data-order]').forEach(button => button.onclick = () => {
+all('[data-order]').forEach(button => button.onclick = () => openOrder(button.dataset.order));
+function openOrder(value){
   edit();
   form.reset();
   hideIdeas();
-  piece.value = button.dataset.order;
+  piece.value = value;
   $('#title').textContent = 'Cuéntame tu idea';
   if(!piece.value && selectedTheme)piece.value='Diseño de '+selectedTheme;
   updateQty();
   dialog.showModal();
   dialog.scrollTop = 0;
   piece.focus();
-});
+}
 $('#close').onclick = () => dialog.close();
 $('#edit').onclick = () => { edit(); $('#title').textContent = 'Cuéntame tu idea'; piece.focus(); };
 form.onsubmit = event => {
