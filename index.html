@@ -12,11 +12,10 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=craft-1">
-<script defer src="catalogo.js"></script>
-<script defer src="fichas.js?v=plazos-1"></script>
+<link rel="stylesheet" href="style.css?v=craft-2">
+<script defer src="catalogo.js?v=craft-2"></script>
 <script defer src="medios.js"></script>
-<script defer src="app.js?v=craft-1"></script>
+<script defer src="app.js?v=craft-2"></script>
 <script defer src="emblema.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","serviceType":"Impresión 3D personalizada","provider":{"@type":"Organization","name":"Marlon Craft","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://www.instagram.com/marlon_gamedev/","https://x.com/Marlon_GameDev"]}}
@@ -58,12 +57,13 @@
 <div class="eyebrow slash">Catálogo</div>
 <div class="row"><h2>Elige tu universo</h2><div class="controls"><button aria-label="Temas anteriores"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><button aria-label="Temas siguientes"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
 <div class="find"><label for="searchTheme">Buscar pieza o universo</label><input type="search" id="searchTheme" maxlength="80" placeholder="Buscar pieza, universo o referencia…" autocomplete="off"></div>
-<div class="themes"><button aria-pressed="false">Harry Potter</button><button aria-pressed="false">Minecraft</button><button aria-pressed="false">Pokémon</button><button aria-pressed="false">Marvel</button><button aria-pressed="false">LEGO</button><button aria-pressed="false">Halo</button><button aria-pressed="false">Animalitos</button><button aria-pressed="false">League of Legends</button><button aria-pressed="false">Nintendo</button><button aria-pressed="false">Mario Bros</button><button aria-pressed="false">One Piece</button><button aria-pressed="false">Hora de Aventura</button><button aria-pressed="false">Star Wars</button><button aria-pressed="false">Batman</button><button aria-pressed="false">Riot Games</button><button aria-pressed="false">Valorant</button><button aria-pressed="false">TFT</button><button aria-pressed="false">Runaterra</button><button aria-pressed="false">Supercell</button><button aria-pressed="false">Clash Royale</button><button aria-pressed="false">Clash of Clans</button><button aria-pressed="false">Hay Day</button><button aria-pressed="false">Sonic</button><button aria-pressed="false">Fortnite</button><button aria-pressed="false">Navidad</button></div>
+<div class="themes"></div>
 
 </div>
 <div id="activeTheme" hidden><button id="removeTheme" aria-label="Quitar filtro de universo"></button><button data-order>Consultar este diseño ↗</button></div>
 <div class="row" id="categorias"><h2>Catálogo 3D</h2><span class="count" aria-live="polite"></span></div>
-<div class="filters" aria-label="Filtrar categorías"><button aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg>Todo</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-key"/></svg>Llaveros</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-puzzle"/></svg>Interactivos</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-wifi"/></svg>Tecnología</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-home"/></svg>Hogar</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-game"/></svg>Gaming</button></div>
+<div class="filters" aria-label="Filtrar categorías"><button aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg>Todo</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-key"/></svg>Llaveros</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-puzzle"/></svg>Interactivos</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-wifi"/></svg>Tecnología</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-home"/></svg>Hogar</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-game"/></svg>Gaming</button><button aria-pressed="false"><svg aria-hidden="true"><use href="#i-box"/></svg>Figuras</button></div>
+<div class="types"><label for="pieceType">Tipo de pieza</label><select id="pieceType"></select><button id="resetCatalog" hidden>Limpiar filtros ×</button></div>
 <div id="noResults" hidden>Sin piezas para esta búsqueda. <button id="clearFilters">Ver todo</button><button data-order>Consultar un diseño</button></div>
 <div id="products"></div>
 <div class="more"><button class="secondary" id="more">Ver más piezas ↓</button></div>
@@ -79,9 +79,9 @@
 </article>
 </template>
 <section class="wrap block" id="pedidos"><div class="eyebrow slash">Cómo pedir</div><h2>De tu idea a la impresión</h2>
-<ol><li><h3>Elige tu pieza</h3><p>Parte del catálogo o describe un diseño propio. Añade colores, medidas y cantidad.</p></li>
+<ol><li><h3>Elige tu pieza</h3><p>Parte del catálogo o describe un diseño propio. Indica la cantidad, los colores y el texto que quieras añadir.</p></li>
 <li><h3>Escríbeme por Instagram</h3><p>Comparte el pedido con @marlon_gamedev y adjunta tus fotos o bocetos en el chat.</p></li>
-<li><h3>Confirma el encargo</h3><p>Revisamos el diseño, la cotización, el plazo y la entrega antes de imprimir.</p></li></ol><button class="primary" data-order><svg aria-hidden="true"><use href="#i-chat"/></svg> Pedir por encargo</button>
+<li><h3>Confirma el encargo</h3><p>Revisamos juntos el diseño y la cotización antes de imprimir.</p></li></ol><button class="primary" data-order><svg aria-hidden="true"><use href="#i-chat"/></svg> Pedir por encargo</button>
 <div class="channels"><a href="https://ig.me/m/marlon_gamedev" target="_blank" rel="noopener noreferrer">Mensaje en Instagram ↗</a><button disabled>WhatsApp <span>Próximamente</span></button></div></section>
 </main>
 <footer><div class="wrap bar"><strong>Marlon Craft · Bogotá, Colombia</strong><a target="_blank" rel="noopener noreferrer" href="https://marlonjared.github.io/web/acerca-de.html">Marlon Jared Ospina Ochoa <svg aria-hidden="true"><use href="#i-go"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/marlon_gamedev/">Instagram</a><a target="_blank" rel="noopener noreferrer" href="https://x.com/Marlon_GameDev">X</a></div>
@@ -97,15 +97,12 @@
 <button id="toggle" type="button" aria-label="Ver sugerencias" tabindex="-1"><svg aria-hidden="true"><use href="#i-down"/></svg></button></div>
 <div id="ideas" role="listbox" aria-label="Sugerencias" hidden></div>
 </div>
-<div id="orderSpecs"></div>
 <div class="quantity"><label for="qty">Cantidad</label><div><button type="button" id="minus" aria-label="Quitar una unidad">−</button><input id="qty" type="number" name="qty" min="1" required value="1" inputmode="numeric"><button type="button" id="plus" aria-label="Añadir una unidad">+</button></div></div>
 <label class="customToggle"><input type="checkbox" id="customize" aria-controls="personal">Personalizar mi pieza</label>
 <div id="personal" hidden>
 <label>Color o combinación<input name="color" maxlength="80" placeholder="Ej. Azul y blanco"></label>
-<label>Medidas deseadas <span>(cm)</span><input name="size" maxlength="80" placeholder="Ej. 8 × 4 × 2 o 8 de alto"></label>
 <label>Nombre o texto <span>(opcional)</span><input name="engraving" maxlength="80" placeholder="Ej. Marlon"></label>
 </div>
-<label>Ciudad de entrega <span>(opcional)</span><input name="city" maxlength="80" autocomplete="address-level2" placeholder="Ej. Bogotá"></label>
 <label>Detalles <span>(opcional)</span><textarea name="notes" rows="2" maxlength="900" placeholder="¿Algún detalle o fecha especial?"></textarea></label>
 <p class="notice">Al revisar el pedido, el texto se copiará automáticamente para usarlo en Instagram.</p>
 <button class="primary">Revisar mensaje <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -124,7 +121,6 @@
 <div id="paging"><button aria-label="Anterior">‹</button><span></span><button aria-label="Siguiente">›</button></div>
 <h2 id="modelName"></h2>
 <p id="origin"></p><a id="credit" target="_blank" rel="noopener noreferrer"></a>
-<div id="previewSpecs"></div>
 <div class="pieceActions"><button class="secondary" id="personalize">Personalizar</button><button class="primary" id="quote">Consultar pieza ↗</button></div>
 </dialog>
 </body></html>

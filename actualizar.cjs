@@ -7,7 +7,7 @@ const clean = s => s.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'')
 function indexMedia(models, files) {
   const names = new Map(), ids = new Set(models.map(m=>m.id));
   for (const model of models) {
-    for (const name of [model.title,model.original].filter(Boolean)) {
+    for (const name of [model.title,model.original,model.display].filter(Boolean)) {
       const key = clean(name);
       if (!key) continue;
       if (!names.has(key)) names.set(key,new Set());

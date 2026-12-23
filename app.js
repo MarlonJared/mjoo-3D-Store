@@ -42,13 +42,25 @@ addEventListener('scroll',trackSection,{passive:true});
 trackSection();
 
 const filters = all('.filters button');
-const themes = all('.themes button');
+const pieceType=$('#pieceType');
+const frequency=new Map();
+for(const p of productos){
+  for(const theme of p.themes)frequency.set(theme,(frequency.get(theme)||0)+1);
+}
+const themes=[...frequency.keys()]
+  .sort((a,b)=>frequency.get(b)-frequency.get(a)||a.localeCompare(b,'es'))
+  .map(theme=>{
+    const button=document.createElement('button');
+    button.textContent=theme;
+    $('.themes').append(button);
+    return button;
+  });
 const rail = $('.themes');
 const searchTheme = $('#searchTheme');
 let selectedTheme = '', selectedGroup = 'Todo';
 const catalog = productos.map(p=>({
-  ...p, files:window.mediosPropios[p.id] || [],
-  search:normalize([p.id,p.title,p.original,...p.themes,...p.groups].join(' '))
+  ...p, title:p.display || p.title, files:window.mediosPropios[p.id] || [],
+  search:normalize([p.id,p.title,p.display,p.original,p.type,...p.themes,...p.groups].join(' '))
 })).sort((a,b)=>Number(!!b.files.length)-Number(!!a.files.length));
 const orderLabel = p => p.title+' · #'+p.id;
 const preview = $('#preview');
@@ -71,30 +83,6 @@ function mediaFor(p, index, expanded){
   }
   el.src=file?.url || 'assets/referencias/'+p.id+'.webp';
   return el;
-}
-function days([min,max=min],business){
-  return (min===max?min:min+' a '+max)+(max===1?' día':' días')+
-    (business?(max===1?' hábil':' hábiles'):' calendario');
-}
-function specs(container,p){
-  container.replaceChildren();
-  if(!p)return;
-  const {medidas,elaboracion,envio,habiles,zona}=fichaProducto(p);
-  const list=document.createElement('dl');
-  list.className='specs';
-  const row=(label,value)=>{
-    const dt=document.createElement('dt'),dd=document.createElement('dd');
-    dt.textContent=label;
-    dd.textContent=value;
-    list.append(dt,dd);
-  };
-  row('Dimensiones',medidas?medidas.join(' × ')+' cm (largo × ancho × alto)':'Por confirmar según el tamaño');
-  row('Envío'+(zona?' a '+zona:''),envio?days(envio,habiles):'Según destino');
-  if(elaboracion && envio){
-    const total=[0,1].map(i=>(elaboracion[i]??elaboracion[0])+(envio[i]??envio[0]));
-    row('Entrega estimada'+(zona?' en '+zona:''),days(total,habiles));
-  }
-  container.append(list);
 }
 function inspectPiece(p){
   let index=0;
@@ -119,7 +107,6 @@ function inspectPiece(p){
   $('#credit').hidden=!p.url;
   $('#credit').textContent='Diseño de '+p.author+' en MakerWorld ↗';
   if(p.url)$('#credit').href=p.url;
-  specs($('#previewSpecs'),p);
   $('#personalize').onclick=()=>{preview.close();openOrder(orderLabel(p),true)};
   $('#quote').onclick=()=>{preview.close();openOrder(orderLabel(p))};
   preview.showModal();
@@ -136,7 +123,7 @@ function makeProduct(p){
   cover.setAttribute('aria-label','Ver '+p.title);
   cover.onclick=()=>inspectPiece(p);
   if(p.files[0]?.type==='video')cover.classList.add('clip');
-  card.querySelector('small').textContent=[card.dataset.group,p.themes[0]].filter(Boolean).join(' · ');
+  card.querySelector('small').textContent=[p.type||card.dataset.group,p.themes[0]].filter(Boolean).join(' · ');
   card.querySelector('h3').textContent=p.title;
   card.querySelector('.buy span').textContent=p.files.length?'Marlon Craft':'Referencia';
   const ask=card.querySelector('.buy button');
@@ -159,11 +146,22 @@ $('#more').onclick=()=>{
 function renderCatalog(){
   const query=normalize(searchTheme.value).replace(/^#/,'');
   const words=query.split(/\s+/);
-  results=catalog.filter(p=>
+  const matches=catalog.filter(p=>
     (selectedGroup==='Todo'||p.groups.includes(selectedGroup)) &&
     (!selectedTheme||p.themes.includes(selectedTheme)) &&
     words.every(word=>p.search.includes(word))
   );
+  const types=new Map();
+  for(const p of matches)if(p.type)types.set(p.type,(types.get(p.type)||0)+1);
+  const selected=pieceType.value;
+  pieceType.replaceChildren(new Option('Todos los tipos',''));
+  for(const [type,total] of [...types].sort(([a],[b])=>a.localeCompare(b,'es'))){
+    pieceType.add(new Option(type+' ('+total+')',type));
+  }
+  pieceType.value=types.has(selected)?selected:'';
+  pieceType.disabled=!types.size;
+  results=matches.filter(p=>!pieceType.value||p.type===pieceType.value);
+  $('#resetCatalog').hidden=!(pieceType.value||query||selectedTheme||selectedGroup!=='Todo');
   grid.replaceChildren();
   shown=0;
   loadMore();
@@ -182,15 +180,18 @@ themes.forEach(b=>b.onclick=()=>{
   renderCatalog();
 });
 $('#removeTheme').onclick=()=>{selectedTheme='';renderCatalog()};
-$('#clearFilters').onclick=()=>{
+pieceType.onchange=renderCatalog;
+$('#resetCatalog').onclick=$('#clearFilters').onclick=()=>{
+  pieceType.value='';
   selectedGroup='Todo';selectedTheme='';searchTheme.value='';renderCatalog();
 };
 searchTheme.oninput=renderCatalog;
 searchTheme.onkeydown=e=>{if(e.key==='Enter')$('#categorias').scrollIntoView()};
 filters.forEach((button,index)=>{
-  button.dataset.effect=['all','key','spin','signal','build','game'][index];
+  button.dataset.effect=['all','key','spin','signal','build','game','spin'][index];
   if(index===3) button.querySelector('svg').outerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9q3 3 0 6"/><path d="M9 6q5 6 0 12"/><path d="M13 4q7 8 0 16"/><path d="M17 2q9 10 0 20"/></svg>';
   button.onclick=()=>{
+    pieceType.value='';
     selectedGroup=button.textContent.trim();
     renderCatalog();
     button.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -254,7 +255,6 @@ function hideIdeas(){
 }
 function choose(value){
   piece.value = value;
-  updateSpecs();
   piece.focus();
   hideIdeas();
 }
@@ -321,10 +321,6 @@ function updatePersonal(){
   $('#personal').hidden=!customize.checked;
 }
 customize.onchange=updatePersonal;
-function updateSpecs(){
-  specs($('#orderSpecs'),catalog.find(p=>orderLabel(p)===piece.value.trim()));
-}
-piece.addEventListener('input',updateSpecs);
 function openOrder(value,personal=false){
   edit();
   form.reset();
@@ -333,7 +329,6 @@ function openOrder(value,personal=false){
   $('#title').textContent = 'Cuéntame tu idea';
   if(!piece.value && selectedTheme)piece.value='Diseño de '+selectedTheme;
   updateQty();
-  updateSpecs();
   customize.checked=personal;
   updatePersonal();
   dialog.showModal();
@@ -348,18 +343,17 @@ form.onsubmit = event => {
   if(!product){piece.value='';piece.reportValidity();return}
   hideIdeas();
   $('#title').textContent = 'Tu mensaje';
-  const {color,size,engraving,city}=form.elements;
+  const {color,engraving}=form.elements;
   const preferences=customize.checked?[
     'Quiero personalizar la pieza.',
     color.value.trim() && 'Color: '+color.value.trim(),
-    size.value.trim() && 'Medidas en cm: '+size.value.trim(),
     engraving.value.trim() && 'Texto: '+engraving.value.trim()
   ]:[];
   message.value = ['¡Hola, Marlon! Quisiera cotizar un encargo en Marlon Craft.',
     'Pieza: '+product,
     'Cantidad: '+qty.value,...preferences,
-    city.value.trim() && 'Entrega en '+city.value.trim(),notes.value.trim(),
-    '¿Me confirmas las dimensiones, el precio y el plazo de entrega en días?'].filter(Boolean).join('\n');
+    notes.value.trim(),
+    '¿Me confirmas el precio y las opciones disponibles?'].filter(Boolean).join('\n');
   form.hidden = true;
   ready.hidden = false;
   dialog.scrollTop = 0;
