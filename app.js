@@ -89,16 +89,12 @@ function specs(container,p){
     list.append(dt,dd);
   };
   row('Dimensiones',medidas?medidas.join(' × ')+' cm (largo × ancho × alto)':'Por confirmar según el tamaño');
-  row('Elaboración estimada',elaboracion?days(elaboracion,habiles):'Según diseño y cantidad');
   row('Envío'+(zona?' a '+zona:''),envio?days(envio,habiles):'Según destino');
   if(elaboracion && envio){
     const total=[0,1].map(i=>(elaboracion[i]??elaboracion[0])+(envio[i]??envio[0]));
     row('Entrega estimada'+(zona?' en '+zona:''),days(total,habiles));
   }
-  const note=document.createElement('p');
-  note.className='estimate';
-  note.textContent='Contamos desde la confirmación del pedido, de lunes a viernes, sin festivos. El plazo puede variar según la cantidad y la personalización.';
-  container.append(list,note);
+  container.append(list);
 }
 function inspectPiece(p){
   let index=0;
