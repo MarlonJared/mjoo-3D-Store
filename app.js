@@ -133,11 +133,11 @@ filters.forEach((button,index)=>{
 renderCatalog();
 
 const music=$('#music'), soundtrack=$('#soundtrack');
-soundtrack.volume = .3;
+soundtrack.volume = .15;
 function updateMusic(){
   const playing=!soundtrack.paused;
   music.setAttribute('aria-pressed',String(playing));
-  music.title=playing?'Pausar música':'Reproducir música';
+  music.title=(playing?'Pausar':'Reproducir')+' Origami · Scott Buckley';
 }
 soundtrack.onplaying=updateMusic;
 soundtrack.onpause=updateMusic;

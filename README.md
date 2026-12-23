@@ -16,4 +16,6 @@ Abre `index.html` en un navegador. El sitio usa HTML, CSS y JavaScript sin depen
 
 En cada artículo del catálogo, el atributo `data-universos="Halo|Minecraft"` permite limitar sus temas. Sin ese atributo se puede consultar cualquier personalización.
 
-El botón de música reproduce y pausa `assets/test_music.mp3` con el reproductor nativo del navegador. La pista está en bucle y se solicita al pulsar el botón.
+El botón de música reproduce y pausa `assets/origami.mp3` con el reproductor nativo del navegador. La pista está en bucle y se solicita al pulsar el botón.
+
+[Origami de Scott Buckley](https://www.scottbuckley.com.au/library/origami/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Mezcla original sin modificaciones. El reproductor inicia al 15 % de volumen.

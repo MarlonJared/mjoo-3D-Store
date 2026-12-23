@@ -332,3 +332,5 @@ article[data-group] button:is(:hover,:focus-visible){color:var(--accent)}
   [data-effect] svg,[data-effect] path,.stars i,#music svg{animation:none!important}
   .brand i,.outline{transition:none!important}
 }
+.music-credit{border-top:1px solid var(--line);padding:14px 0 20px;font-size:13px}
+.music-credit a{text-decoration:underline;text-underline-offset:3px}
