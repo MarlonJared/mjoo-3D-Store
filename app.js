@@ -367,21 +367,21 @@ form.onsubmit = event => {
   ready.hidden = false;
   dialog.scrollTop = 0;
   prepareOrder(message.value);
-  $('#openChat').focus();
+  $('#waOrder').focus();
 };
 const statusLine = $('[role=status]'), share = $('#share');
+const whatsappBase=$('#waOrder').href;
 async function prepareOrder(text){
+  $('#waOrder').href=whatsappBase+'?text='+encodeURIComponent(text);
   share.hidden = !navigator.share || (navigator.canShare && !navigator.canShare({text}));
   statusLine.textContent='Preparando el pedido…';
   try{
     await navigator.clipboard.writeText(text);
     if(message.value!==text || ready.hidden)return;
-    statusLine.textContent=touch.matches?'Pedido listo. En Instagram, mantén pulsado el campo de mensaje y toca Pegar.':'Pedido listo. En Instagram, pega el mensaje con Ctrl + V o ⌘ + V.';
+    statusLine.textContent=touch.matches?'Para Instagram, mantén pulsado el campo de mensaje y toca Pegar.':'Para Instagram, pega el mensaje con Ctrl + V o ⌘ + V.';
   }catch{
     if(message.value!==text || ready.hidden)return;
-    message.focus();
-    message.select();
-    statusLine.textContent=share.hidden?'El navegador bloqueó el portapapeles. Usa Copiar sobre el texto seleccionado y pégalo en Instagram.':'Usa Compartir pedido y elige Instagram si está disponible. El navegador bloqueó el portapapeles.';
+    statusLine.textContent='Para Instagram, copia el mensaje de arriba y pégalo en el chat.';
   }
 }
 share.onclick=async()=>{

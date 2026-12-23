@@ -12,13 +12,13 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="style.css?v=craft-2">
-<script defer src="catalogo.js?v=craft-2"></script>
+<link rel="stylesheet" href="style.css?v=craft-4">
+<script defer src="catalogo.js?v=craft-4"></script>
 <script defer src="medios.js"></script>
-<script defer src="app.js?v=craft-3"></script>
+<script defer src="app.js?v=craft-4"></script>
 <script defer src="emblema.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Service","serviceType":"Impresión 3D personalizada","provider":{"@type":"Organization","name":"Marlon Craft","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://www.instagram.com/marlon_gamedev/","https://x.com/Marlon_GameDev"]}}
+{"@context":"https://schema.org","@type":"Service","serviceType":"Impresión 3D personalizada","provider":{"@type":"Organization","name":"Marlon Craft","telephone":"+573337570300","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://www.instagram.com/marlon_gamedev/","https://x.com/Marlon_GameDev"]}}
 </script>
 </head>
 <body id="inicio">
@@ -80,11 +80,11 @@
 </template>
 <section class="wrap block" id="pedidos"><div class="eyebrow slash">Cómo pedir</div><h2>De tu idea a la impresión</h2>
 <ol><li><h3>Elige tu pieza</h3><p>Parte del catálogo o describe un diseño propio. Indica la cantidad, los colores y el texto que quieras añadir.</p></li>
-<li><h3>Escríbeme por Instagram</h3><p>Comparte el pedido con @marlon_gamedev y adjunta tus fotos o bocetos en el chat.</p></li>
+<li><h3>Envíame tu pedido</h3><p>Elige WhatsApp o Instagram. Puedes adjuntar fotos o bocetos en el chat.</p></li>
 <li><h3>Confirma el encargo</h3><p>Revisamos juntos el diseño y la cotización antes de imprimir.</p></li></ol><button class="primary" data-order><svg aria-hidden="true"><use href="#i-chat"/></svg> Pedir por encargo</button>
-<div class="channels"><a href="https://ig.me/m/marlon_gamedev" target="_blank" rel="noopener noreferrer">Mensaje en Instagram ↗</a><button disabled>WhatsApp <span>Próximamente</span></button></div></section>
+<div class="channels"><a href="https://ig.me/m/marlon_gamedev" target="_blank" rel="noopener noreferrer">Mensaje en Instagram ↗</a><a class="whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/573337570300?text=%C2%A1Hola%2C%20Marlon!%20Quisiera%20informaci%C3%B3n%20sobre%20las%20impresiones%203D%20de%20Marlon%20Craft.">WhatsApp · +57 333 757 0300 ↗</a></div></section>
 </main>
-<footer><div class="wrap bar"><strong>Marlon Craft · Bogotá, Colombia</strong><a target="_blank" rel="noopener noreferrer" href="https://marlonjared.github.io/web/acerca-de.html">Marlon Jared Ospina Ochoa <svg aria-hidden="true"><use href="#i-go"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/marlon_gamedev/">Instagram</a><a target="_blank" rel="noopener noreferrer" href="https://x.com/Marlon_GameDev">X</a></div>
+<footer><div class="wrap bar"><strong>Marlon Craft · Bogotá, Colombia</strong><a target="_blank" rel="noopener noreferrer" href="https://marlonjared.github.io/web/acerca-de.html">Marlon Jared Ospina Ochoa <svg aria-hidden="true"><use href="#i-go"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/marlon_gamedev/">Instagram</a><a target="_blank" rel="noopener noreferrer" href="https://wa.me/573337570300?text=%C2%A1Hola%2C%20Marlon!%20Quisiera%20informaci%C3%B3n%20sobre%20las%20impresiones%203D%20de%20Marlon%20Craft.">WhatsApp ↗</a><a target="_blank" rel="noopener noreferrer" href="https://x.com/Marlon_GameDev">X</a></div>
 <div class="wrap music-credit">Música · <a href="https://www.scottbuckley.com.au/library/origami/" target="_blank" rel="noopener noreferrer">Origami de Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div>
 </footer>
 <dialog aria-labelledby="title">
@@ -104,16 +104,17 @@
 <label>Nombre o texto <span>(opcional)</span><input name="engraving" maxlength="80" placeholder="Ej. Marlon"></label>
 </div>
 <label>Detalles <span>(opcional)</span><textarea name="notes" rows="2" maxlength="900" placeholder="¿Algún detalle o fecha especial?"></textarea></label>
-<p class="notice">Al revisar el pedido, el texto se copiará automáticamente para usarlo en Instagram.</p>
+<p class="notice">Revisa tu pedido antes de enviarlo por WhatsApp o Instagram.</p>
 <button class="primary">Revisar mensaje <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
 </form>
-<div id="ready" hidden><p>Envía tu solicitud a <strong>@marlon_gamedev</strong>.</p>
-<textarea readonly id="message" rows="6" aria-label="Mensaje para Instagram"></textarea>
+<div id="ready" hidden><p>En WhatsApp, tu pedido aparecerá listo para enviar.</p>
+<textarea readonly id="message" rows="6" aria-label="Mensaje de cotización"></textarea>
 <div role="status" aria-live="polite"></div>
-<div class="actions"><a id="openChat" class="primary" target="_blank" rel="noopener noreferrer" href="https://ig.me/m/marlon_gamedev">Abrir Instagram <svg aria-hidden="true"><use href="#i-go"/></svg></a>
+<div class="actions"><a id="waOrder" class="primary whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/573337570300">Abrir WhatsApp <svg aria-hidden="true"><use href="#i-go"/></svg></a>
+<a id="openChat" class="secondary" target="_blank" rel="noopener noreferrer" href="https://ig.me/m/marlon_gamedev">Abrir Instagram <svg aria-hidden="true"><use href="#i-go"/></svg></a>
 <button id="share" class="secondary" hidden>Compartir pedido</button></div>
 <button id="edit">Editar encargo</button></div>
-<div class="channel-note">Instagram <span>·</span> <button class="whatsapp" disabled>WhatsApp próximamente</button></div>
+<div class="channel-note">WhatsApp · +57 333 757 0300</div>
 </dialog>
 <dialog id="preview" aria-labelledby="modelName">
 <button id="dismiss" aria-label="Cerrar vista">×</button>
