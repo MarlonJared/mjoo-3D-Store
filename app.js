@@ -72,6 +72,34 @@ function mediaFor(p, index, expanded){
   el.src=file?.url || 'assets/referencias/'+p.id+'.webp';
   return el;
 }
+function days([min,max=min],business){
+  return (min===max?min:min+' a '+max)+(max===1?' día':' días')+
+    (business?(max===1?' hábil':' hábiles'):' calendario');
+}
+function specs(container,p){
+  container.replaceChildren();
+  if(!p)return;
+  const {medidas,elaboracion,envio,habiles,zona}={...plazos,...fichas[p.id]};
+  const list=document.createElement('dl');
+  list.className='specs';
+  const row=(label,value)=>{
+    const dt=document.createElement('dt'),dd=document.createElement('dd');
+    dt.textContent=label;
+    dd.textContent=value;
+    list.append(dt,dd);
+  };
+  row('Dimensiones',medidas?medidas.join(' × ')+' cm (largo × ancho × alto)':'Por confirmar según el tamaño');
+  row('Elaboración',elaboracion?days(elaboracion,habiles):'Según diseño y cantidad');
+  row('Envío'+(zona?' a '+zona:''),envio?days(envio,habiles):'Según destino');
+  if(elaboracion && envio){
+    const total=[0,1].map(i=>(elaboracion[i]??elaboracion[0])+(envio[i]??envio[0]));
+    row('Entrega estimada'+(zona?' en '+zona:''),days(total,habiles));
+  }
+  const note=document.createElement('p');
+  note.className='estimate';
+  note.textContent=elaboracion||envio?'Plazos orientativos desde la confirmación. Pueden variar por cantidad y personalización.':'Te confirmamos las medidas y el plazo en días al cotizar.';
+  container.append(list,note);
+}
 function inspectPiece(p){
   let index=0;
   const pager=$('#paging');
@@ -95,6 +123,8 @@ function inspectPiece(p){
   $('#credit').hidden=!p.url;
   $('#credit').textContent='Diseño de '+p.author+' en MakerWorld ↗';
   if(p.url)$('#credit').href=p.url;
+  specs($('#previewSpecs'),p);
+  $('#personalize').onclick=()=>{preview.close();openOrder(orderLabel(p),true)};
   $('#quote').onclick=()=>{preview.close();openOrder(orderLabel(p))};
   preview.showModal();
   preview.scrollTop=0;
@@ -228,6 +258,7 @@ function hideIdeas(){
 }
 function choose(value){
   piece.value = value;
+  updateSpecs();
   piece.focus();
   hideIdeas();
 }
@@ -289,7 +320,16 @@ function edit(){
   $('[role=status]').textContent = '';
 }
 all('[data-order]').forEach(button => button.onclick = () => openOrder(button.dataset.order));
-function openOrder(value){
+const customize=$('#customize');
+function updatePersonal(){
+  $('#personal').hidden=!customize.checked;
+}
+customize.onchange=updatePersonal;
+function updateSpecs(){
+  specs($('#orderSpecs'),catalog.find(p=>orderLabel(p)===piece.value.trim()));
+}
+piece.addEventListener('input',updateSpecs);
+function openOrder(value,personal=false){
   edit();
   form.reset();
   hideIdeas();
@@ -297,9 +337,12 @@ function openOrder(value){
   $('#title').textContent = 'Cuéntame tu idea';
   if(!piece.value && selectedTheme)piece.value='Diseño de '+selectedTheme;
   updateQty();
+  updateSpecs();
+  customize.checked=personal;
+  updatePersonal();
   dialog.showModal();
   dialog.scrollTop = 0;
-  piece.focus();
+  (personal?form.elements.color:piece).focus();
 }
 $('#close').onclick = () => dialog.close();
 $('#edit').onclick = () => { edit(); $('#title').textContent = 'Cuéntame tu idea'; piece.focus(); };
@@ -309,10 +352,18 @@ form.onsubmit = event => {
   if(!product){piece.value='';piece.reportValidity();return}
   hideIdeas();
   $('#title').textContent = 'Tu mensaje';
+  const {color,size,engraving,city}=form.elements;
+  const preferences=customize.checked?[
+    'Quiero personalizar la pieza.',
+    color.value.trim() && 'Color: '+color.value.trim(),
+    size.value.trim() && 'Medidas en cm: '+size.value.trim(),
+    engraving.value.trim() && 'Texto: '+engraving.value.trim()
+  ]:[];
   message.value = ['¡Hola, Marlon! Quisiera cotizar un encargo en MJOO 3D.',
     'Pieza: '+product,
-    'Cantidad: '+qty.value,notes.value.trim(),
-    '¿Qué opciones y tiempos de entrega tienes?'].filter(Boolean).join('\n');
+    'Cantidad: '+qty.value,...preferences,
+    city.value.trim() && 'Entrega en '+city.value.trim(),notes.value.trim(),
+    '¿Me confirmas las dimensiones, el precio y el plazo de entrega en días?'].filter(Boolean).join('\n');
   form.hidden = true;
   ready.hidden = false;
   dialog.scrollTop = 0;

@@ -13,6 +13,12 @@ Abre `index.html` en un navegador. El sitio usa HTML, CSS y JavaScript sin depen
 - Ejecuta `node actualizar.cjs` en la raíz. Revisa los archivos sin asignar que indique la consola y recarga la web. Sube a GitHub el índice `medios.js` junto a los archivos de la tienda. Las referencias de MakerWorld solo aparecen en las fichas sin material propio. Revisa los permisos de uso de cada diseño e imagen.
 - El sitio muestra 24 piezas por tanda. Las que tienen material propio salen primero. La carpeta local de organización está excluida de Git.
 
+## Dimensiones y plazos
+
+En fichas.js se configuran los plazos generales y las excepciones por ID. Las medidas se registran en centímetros como [largo, ancho, alto]. Para elaboración y envío se usa [mínimo, máximo] en días o [días] para un plazo único. El envío empieza al terminar la elaboración. El total suma ambos rangos. Usa habiles en verdadero para días hábiles o falso para calendario y zona para el destino de envío. Si faltan datos se indican al cotizar.
+
+Para importar un Excel conviene tener ID, título, largo, ancho, alto, unidad, elaboración mínima y máxima, envío mínimo y máximo, destino y tipo de día. Se puede adaptar el formato al archivo original.
+
 ## Música
 
 El botón de música reproduce y pausa `assets/origami.mp3` con el reproductor nativo del navegador. La pista está en bucle y se solicita al pulsar el botón.

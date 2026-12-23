@@ -373,3 +373,23 @@ article[data-group] button:is(:hover,:focus-visible){color:var(--accent)}
   .buy button{justify-content:space-between;width:100%;min-height:40px}
   .find input{font-size:16px}
 }
+
+button.contact:enabled:is(:hover,:focus-visible,:active),button.primary:enabled:is(:hover,:focus-visible,:active){background:#163b93;color:#fff}
+button.contact{font-weight:650}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;padding:14px;background:var(--paper);border-radius:14px;margin:14px 0 6px;font-size:14px}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0;font-weight:550;text-align:right}
+.estimate,#preview .estimate{font-size:13px;line-height:1.4}
+.pieceActions{display:flex;gap:10px;margin-top:16px}
+.pieceActions button,.pieceActions #quote{width:auto;flex:1;margin:0;padding:0 8px}
+#preview #viewer>*{height:min(36dvh,340px)}
+.customToggle{display:flex;gap:10px;align-items:center;color:var(--blue);cursor:pointer;padding:11px 12px;border:1px solid var(--line);border-radius:12px}
+.customToggle:has(:checked){background:var(--pale);border-color:#b8ccf5}
+.customToggle input{width:19px;height:19px;accent-color:var(--blue);margin:0}
+form label input:not([type=checkbox]){margin-top:6px;border-radius:12px;background:#f9fbfe;border:1px solid #cdd6e4;font-size:16px;font-weight:400}
+@media(max-width:480px){
+  .specs{font-size:13px;gap:7px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);padding:11px}
+  .pieceActions button{font-size:14px}
+  #preview{padding:14px}
+  #preview h2{font-size:19px}
+}
