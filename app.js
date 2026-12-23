@@ -63,6 +63,13 @@ const catalog = productos.map(p=>({
   search:normalize([p.id,p.title,p.display,p.original,p.type,...p.themes,...p.groups].join(' '))
 })).sort((a,b)=>Number(!!b.files.length)-Number(!!a.files.length));
 const orderLabel = p => p.title+' · #'+p.id;
+function orderReference(value){
+  const exact=catalog.find(p=>orderLabel(p)===value || value===p.id || value==='#'+p.id);
+  if(exact)return exact;
+  const name=normalize(value);
+  const matches=catalog.filter(p=>normalize(p.title)===name);
+  return matches.length===1 ? matches[0] : undefined;
+}
 const preview = $('#preview');
 const grid = $('#products');
 let results = [], shown = 0;
@@ -349,8 +356,10 @@ form.onsubmit = event => {
     color.value.trim() && 'Color: '+color.value.trim(),
     engraving.value.trim() && 'Texto: '+engraving.value.trim()
   ]:[];
+  const reference=orderReference(product);
   message.value = ['¡Hola, Marlon! Quisiera cotizar un encargo en Marlon Craft.',
-    'Pieza: '+product,
+    'Pieza: '+(reference?orderLabel(reference):product),
+    reference?.url && 'Referencia: '+reference.url,
     'Cantidad: '+qty.value,...preferences,
     notes.value.trim(),
     '¿Me confirmas el precio y las opciones disponibles?'].filter(Boolean).join('\n');
